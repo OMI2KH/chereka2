@@ -1,0 +1,461 @@
+# =============================================
+# CHEREKA PLATFORM - ENTERPRISE .gitignore
+# Spiritual Technology Compliance Edition
+# =============================================
+
+# 🎯 SPIRITUAL ARCHITECTURE EXCLUSIONS
+# Sacred validation and ethical compliance files
+/sacred-validation-cache/
+/spiritual-audit-trails/
+/ethical-scan-results/
+/legacy-compliance-reports/
+/cultural-context-cache/
+
+# Three Pillars sensitive data
+/faith-decision-logs/
+/discipline-enforcement-cache/
+/truth-verification-data/
+
+# 🚀 DIMENSIONAL EXPERIENCE TECHNOLOGY
+# 4D Scroll system cache and temporary files
+/dimensional-scroll-cache/
+/4d-parallax-temp/
+/temporal-storytelling-data/
+/spatial-interface-cache/
+
+# 3D Spatial interface assets
+/three-js-cache/
+/webgl-shader-cache/
+/holographic-projection-temp/
+/venture-orb-cache/
+
+# Performance optimization files
+/scroll-physics-cache/
+/motion-prediction-data/
+/gesture-recognition-models/
+
+# 🎨 AI BRANDING STUDIO
+# AI-generated branding assets (regenerated on build)
+/studio/output/brand-kits/temp/
+/studio/output/mockup-exports/previews/
+/studio/output/style-guides/drafts/
+
+# Ethical AI training data and models
+/ai-training-datasets/
+/spiritual-symbolism-models/
+/cultural-context-models/
+/ethical-compliance-models/
+
+# Logo generation cache
+/logo-generator-cache/
+/sacred-geometry-temp/
+/symbol-library-cache/
+
+# Color system cache
+/color-harmony-cache/
+/cultural-color-models/
+/emotional-impact-data/
+
+# 🏢 VENTURE ECOSYSTEM
+# Venture-specific sensitive data
+/venture-ecosystem/portfolio-data/
+/cross-venture-synergy-cache/
+/ecosystem-analytics-raw/
+
+# Portfolio showcase temporary files
+/portfolio/case-study-drafts/
+/project-showcase-temp/
+/client-testimonial-queue/
+
+# Individual venture data
+/ventures/*/sensitive-config/
+/ventures/*/financial-reports/
+/ventures/*/client-data/
+
+# 🔧 TECHNICAL INFRASTRUCTURE
+# Backend system files
+/backend/.env
+/backend/.env.local
+/backend/.env.production
+/backend/.env.staging
+
+# Database and migration files (except schema)
+/backend/db/migrations/*.log
+/backend/db/seeds/development/
+/backend/db/backups/
+
+# Authentication and security
+/security-certs/
+/jwt-secrets/
+/multi-factor-cache/
+/session-storage/
+
+# File management cache
+/cloud-storage-cache/
+/image-optimization-temp/
+/video-processing-queue/
+
+# Frontend build and cache
+/.next/
+/out/
+/dist/
+/build/
+
+# Performance optimization cache
+/webpack-cache/
+/turbo-build-cache/
+/bundle-analyzer/
+
+# 💰 BUSINESS & COMMERCE
+# Payment processing files
+/payment-gateway-logs/
+/transaction-data/
+/invoice-templates-cache/
+/tax-calculation-cache/
+
+# Subscription management
+/subscription-analytics-raw/
+/recurring-billing-logs/
+/usage-tracking-data/
+
+# Agency services
+/client-portal-cache/
+/booking-system-temp/
+/project-management-cache/
+
+# 📊 ANALYTICS & INTELLIGENCE
+# Spiritual analytics raw data
+/analytics/spiritual/raw-data/
+/analytics/ethical-roi-cache/
+/community-impact-raw/
+
+# AI-powered insights cache
+/predictive-analytics-models/
+/machine-learning-cache/
+/pattern-recognition-data/
+
+# Business intelligence
+/market-trends-cache/
+/competitor-analysis-raw/
+/risk-assessment-models/
+
+# 🔐 SECURITY & COMPLIANCE
+# Security audit files
+/security-audit-logs/
+/vulnerability-scans/
+/compliance-reports/
+
+# Data protection
+/encryption-keys/
+/data-masking-cache/
+/backup-encryption-temp/
+
+# Access control logs
+/access-audit-trails/
+/role-permission-cache/
+/biometric-data-cache/
+
+# 🚀 DEPLOYMENT & SCALABILITY
+# Cloud infrastructure
+/cloud-config/local/
+/deployment-secrets/
+/container-registry-cache/
+
+# DevOps and CI/CD
+/.github/workflows/local-*
+/ci-cd-cache/
+/deployment-logs/
+
+# Environment-specific files
+/.env.*.local
+/config/local-*
+/credentials/*.local
+
+# Backup and recovery
+/backup-temp/
+/disaster-recovery-cache/
+/data-replication-logs/
+
+# 📱 MOBILE & CROSS-PLATFORM
+# Mobile build files
+/packages/mobile/android/build/
+/packages/mobile/ios/build/
+/packages/mobile/.expo/
+
+# Progressive web app cache
+/pwa-cache/
+/service-worker-cache/
+/offline-data-cache/
+
+# Native app temporary files
+/push-notification-temp/
+/geolocation-cache/
+/camera-processing-temp/
+
+# 🔄 INTEGRATION ECOSYSTEM
+# Third-party integration cache
+/integrations/figma-cache/
+/integrations/adobe-temp/
+/integrations/canva-cache/
+
+# API cache and temporary data
+/api-cache/
+/webhook-temp/
+/third-party-sync-cache/
+
+# Development tools integration
+/github-cache/
+/jira-sync-temp/
+/slack-integration-cache/
+
+# 🎯 DEVELOPMENT & LOCAL ENVIRONMENT
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE and editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node.js and dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+
+# Logs
+logs/
+*.log
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env
+.env.test
+.env.production
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Vuepress build output
+.vuepress/dist
+
+# Serverless directories
+.serverless/
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# 🛡️ ETHICAL AI & SPIRITUAL COMPLIANCE
+# AI model training data
+/training-data/
+/machine-learning-models/
+/neural-network-cache/
+
+# Spiritual context analysis
+/spiritual-context-cache/
+/faith-based-analysis/
+/cultural-sensitivity-models/
+
+# Legacy building data
+/legacy-projection-cache/
+/generational-impact-models/
+/wisdom-transmission-data/
+
+# 🎨 DESIGN & CREATIVE ASSETS
+# Temporary design files
+/design-temp/
+/mockup-templates-cache/
+/brand-asset-temp/
+
+# AI-generated creative content
+/ai-generated-content-temp/
+/creative-exploration-cache/
+/design-iteration-cache/
+
+# 📁 PROJECT SPECIFIC EXCLUSIONS
+# Monorepo specific
+/.turbo/
+/turbo-build.log
+/turbo-daemon.log
+
+# Lerna
+lerna-debug.log
+
+# Build tools
+/scripts/output/
+/tools/output/
+
+# Documentation builds
+/docs/build/
+/docs/.vuepress/dist/
+
+# =============================================
+# ENTERPRISE DEPLOYMENT EXCLUSIONS
+# =============================================
+
+# Production environment files
+/config/production/
+/deploy/production/secrets/
+
+# Staging environment
+/config/staging/
+/deploy/staging/temp/
+
+# Legacy deployment files
+/legacy-deployment-cache/
+/archived-builds/
+
+# Monitoring and logging
+/logs/production/
+/metrics/raw-data/
+/monitoring-cache/
+
+# Database production files
+/database/production-backups/
+/transaction-logs/
+/query-performance-data/
+
+# CDN and asset optimization
+/cdn-cache/
+/asset-optimization-temp/
+/image-compression-cache/
+
+# Load balancing and scaling
+/load-balancer-logs/
+/auto-scaling-metrics/
+/performance-cache/
+
+# =============================================
+# SECURITY EXCLUSIONS - CRITICAL
+# =============================================
+
+# NEVER COMMIT THESE FILES
+# SSL/TLS certificates
+*.key
+*.pem
+*.crt
+*.csr
+
+# API keys and secrets
+*_key
+*_secret
+*_token
+
+# Configuration with secrets
+config/secrets.*
+config/credentials.*
+
+# Database credentials
+database.yml
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files with sensitive data
+*.backup
+*.bak
+
+# =============================================
+# PLATFORM SPECIFIC EXCLUSIONS
+# =============================================
+
+# Ethiopian payment system files
+/payment/telebirr-secrets/
+/payment/cbe-birr-config/
+/payment/chapa-credentials/
+
+# Cultural context specific
+/cultural-context/ethiopian-specific/
+/regional-adaptations/local-secrets/
+
+# Spiritual architecture sensitive files
+/sacred-geometry-proprietary/
+/spiritual-algorithms-sensitive/
+/ethical-ai-core-models/
+
+# =============================================
+# TEMPORARY AND CACHE FILES
+# =============================================
+
+# Operating system temporary files
+*.tmp
+*.temp
+*.cache
+
+# Application specific cache
+.cache/
+tmp/
+temp/
+
+# Build tool temporary files
+*.tsbuildinfo
+
+# =============================================
+# END OF CHEREKA ENTERPRISE .gitignore
+# =============================================

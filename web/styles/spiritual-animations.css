@@ -1,0 +1,693 @@
+/* 
+ * Chereka Platform - Spiritual Animations CSS
+ * Enterprise Level, Deployment Ready
+ * Aligned with Dimensional UX & Spiritual Architecture
+ */
+
+:root {
+  /* Spiritual Animation Tokens */
+  --sacred-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --divine-timing: cubic-bezier(0.16, 1, 0.3, 1);
+  --ethereal-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --celestial-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Dimensional Duration Scale */
+  --duration-instant: 50ms;
+  --duration-sacred: 150ms;
+  --duration-divine: 300ms;
+  --duration-ethereal: 500ms;
+  --duration-celestial: 800ms;
+  --duration-timeless: 1200ms;
+  
+  /* Spiritual Motion Properties */
+  --motion-reduce: reduce;
+  --motion-respect: respect;
+  --motion-sacred: sacred;
+  
+  /* Dimensional Depth Variables */
+  --depth-surface: 1;
+  --depth-floating: 10;
+  --depth-dialog: 100;
+  --depth-overlay: 1000;
+  --depth-celestial: 10000;
+  
+  /* Spiritual Color Transitions */
+  --color-transition-sacred: color var(--duration-sacred) var(--sacred-timing-function);
+  --color-transition-divine: color var(--duration-divine) var(--divine-timing);
+  --bg-transition-ethereal: background-color var(--duration-ethereal) var(--ethereal-ease);
+  
+  /* Dimensional Transform Origins */
+  --origin-center: center;
+  --origin-sacred: top left;
+  --origin-divine: bottom right;
+  --origin-celestial: 50% 50%;
+}
+
+/* Reduced Motion Respect System */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-sacred: 0ms;
+    --duration-divine: 0ms;
+    --duration-ethereal: 0ms;
+    --duration-celestial: 0ms;
+    --duration-timeless: 0ms;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sacred Scroll Animations - 4D Scroll System */
+.dimensional-scroll-container {
+  scroll-behavior: smooth;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.parallax-layer-1 {
+  transform: translateZ(-100px) scale(1.1);
+  transition: transform var(--duration-ethereal) var(--sacred-timing-function);
+}
+
+.parallax-layer-2 {
+  transform: translateZ(-50px) scale(1.05);
+  transition: transform var(--duration-divine) var(--sacred-timing-function);
+}
+
+.parallax-layer-3 {
+  transform: translateZ(0px) scale(1);
+  transition: transform var(--duration-sacred) var(--sacred-timing-function);
+}
+
+.parallax-layer-4 {
+  transform: translateZ(50px) scale(0.95);
+  transition: transform var(--duration-divine) var(--sacred-timing-function);
+}
+
+.parallax-layer-5 {
+  transform: translateZ(100px) scale(0.9);
+  transition: transform var(--duration-ethereal) var(--sacred-timing-function);
+}
+
+/* Magnetic Scroll Effects */
+.magnetic-element {
+  transition: transform var(--duration-divine) var(--celestial-spring);
+  will-change: transform;
+}
+
+.magnetic-element:hover {
+  transform: scale(1.05) translate3d(0, 0, 10px);
+}
+
+.magnetic-element:active {
+  transform: scale(0.95) translate3d(0, 0, 5px);
+}
+
+/* Gravity Scroll Physics */
+.gravity-scroll-item {
+  transition: all var(--duration-ethereal) var(--divine-timing);
+  transform-origin: var(--origin-center);
+}
+
+.gravity-scroll-item.entering {
+  animation: gravityEnter var(--duration-celestial) var(--divine-timing) both;
+}
+
+.gravity-scroll-item.leaving {
+  animation: gravityExit var(--duration-divine) var(--sacred-timing-function) both;
+}
+
+@keyframes gravityEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(100px) scale(0.8) rotateX(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes gravityExit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9) rotateX(5deg);
+  }
+}
+
+/* Spiritual Reveal Animations */
+.sacred-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: all var(--duration-celestial) var(--divine-timing);
+}
+
+.sacred-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.manifesto-reveal {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  transition: clip-path var(--duration-timeless) var(--divine-timing);
+}
+
+.manifesto-reveal.revealed {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Three Pillars Integration Animations */
+.pillar-faith {
+  --pillar-color: #4F46E5;
+  animation: pillarGlow 4s ease-in-out infinite alternate;
+}
+
+.pillar-discipline {
+  --pillar-color: #10B981;
+  animation: pillarGlow 4s ease-in-out 1.3s infinite alternate;
+}
+
+.pillar-truth {
+  --pillar-color: #F59E0B;
+  animation: pillarGlow 4s ease-in-out 2.6s infinite alternate;
+}
+
+@keyframes pillarGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px color-mix(in srgb, var(--pillar-color) 30%, transparent);
+    transform: translateY(0px);
+  }
+  50% {
+    box-shadow: 0 0 40px color-mix(in srgb, var(--pillar-color) 60%, transparent);
+    transform: translateY(-5px);
+  }
+}
+
+/* Venture Orb Navigation */
+.venture-orb {
+  transform-style: preserve-3d;
+  transition: all var(--duration-ethereal) var(--celestial-spring);
+  animation: orbFloat 6s ease-in-out infinite;
+}
+
+.venture-orb:hover {
+  animation-play-state: paused;
+  transform: scale(1.2) rotateY(180deg);
+}
+
+.venture-orb.active {
+  animation: orbPulse 2s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(120deg);
+  }
+  66% {
+    transform: translateY(-5px) rotate(240deg);
+  }
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px color-mix(in srgb, currentColor 40%, transparent);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px color-mix(in srgb, currentColor 70%, transparent);
+  }
+}
+
+/* Ethical UI Component Animations */
+.ethical-toast {
+  animation: toastSlideIn var(--duration-divine) var(--divine-timing),
+             toastPulse 3s var(--duration-divine) infinite alternate;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastPulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px color-mix(in srgb, #10B981 20%, transparent);
+  }
+  50% {
+    box-shadow: 0 6px 30px color-mix(in srgb, #10B981 40%, transparent);
+  }
+}
+
+.sacred-button {
+  position: relative;
+  overflow: hidden;
+  transition: all var(--duration-sacred) var(--sacred-timing-function);
+}
+
+.sacred-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left var(--duration-ethereal) var(--divine-timing);
+}
+
+.sacred-button:hover::before {
+  left: 100%;
+}
+
+.sacred-button:active {
+  transform: scale(0.98) translateY(1px);
+}
+
+/* Spiritual Loading States */
+.spiritual-loading {
+  display: inline-block;
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.spiritual-loading::before,
+.spiritual-loading::after {
+  content: '';
+  position: absolute;
+  border: 4px solid currentColor;
+  opacity: 0.6;
+  border-radius: 50%;
+  animation: spiritualPulse 2s ease-in-out infinite;
+}
+
+.spiritual-loading::after {
+  animation-delay: -1s;
+}
+
+@keyframes spiritualPulse {
+  0%, 100% {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+}
+
+/* Dimensional Transition System */
+.dimensional-enter {
+  opacity: 0;
+  transform: translate3d(0, 50px, -100px) rotateX(-10deg);
+}
+
+.dimensional-enter-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+  transition: all var(--duration-celestial) var(--divine-timing);
+}
+
+.dimensional-exit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+}
+
+.dimensional-exit-active {
+  opacity: 0;
+  transform: translate3d(0, -50px, -100px) rotateX(10deg);
+  transition: all var(--duration-ethereal) var(--sacred-timing-function);
+}
+
+/* Legacy Building Progress Animations */
+.legacy-progress-bar {
+  background: linear-gradient(90deg, 
+    #4F46E5 0%, 
+    #7C3AED 25%, 
+    #10B981 50%, 
+    #F59E0B 75%, 
+    #EF4444 100%);
+  background-size: 200% 100%;
+  animation: legacyProgress 3s ease-in-out infinite;
+}
+
+@keyframes legacyProgress {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.generational-timeline {
+  position: relative;
+}
+
+.generational-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, 
+    transparent 0%, 
+    #4F46E5 20%, 
+    #10B981 50%, 
+    #F59E0B 80%, 
+    transparent 100%);
+  transform: translateX(-50%);
+  animation: timelinePulse 4s ease-in-out infinite;
+}
+
+@keyframes timelinePulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* AI Branding Studio Animations */
+.logo-canvas {
+  transform-style: preserve-3d;
+  animation: canvasRotate 20s linear infinite;
+}
+
+.logo-canvas:hover {
+  animation-play-state: paused;
+}
+
+@keyframes canvasRotate {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.color-harmony-palette {
+  transition: all var(--duration-divine) var(--sacred-timing-function);
+}
+
+.color-harmony-palette:hover .color-swatch {
+  animation: colorPulse 2s ease-in-out infinite;
+}
+
+.color-harmony-palette:hover .color-swatch:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.color-harmony-palette:hover .color-swatch:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.color-harmony-palette:hover .color-swatch:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.color-harmony-palette:hover .color-swatch:nth-child(5) {
+  animation-delay: 0.8s;
+}
+
+@keyframes colorPulse {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.1) translateY(-5px);
+  }
+}
+
+/* Portfolio Showcase Animations */
+.project-card {
+  transform-style: preserve-3d;
+  transition: all var(--duration-ethereal) var(--divine-timing);
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--duration-divine) var(--sacred-timing-function);
+}
+
+.project-card:hover {
+  transform: translateY(-10px) rotateX(5deg) scale(1.02);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+  animation: shineEffect 1.5s var(--divine-timing);
+}
+
+@keyframes shineEffect {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.case-study-modal {
+  animation: modalReveal var(--duration-celestial) var(--divine-timing) both;
+}
+
+@keyframes modalReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Spiritual Analytics Dashboard */
+.analytics-glow {
+  animation: analyticsPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes analyticsPulse {
+  from {
+    filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 30%, transparent));
+  }
+  to {
+    filter: drop-shadow(0 0 20px color-mix(in srgb, currentColor 60%, transparent));
+  }
+}
+
+.metric-counter {
+  animation: countUp 2s var(--divine-timing) forwards;
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Performance Optimizations */
+@media (prefers-reduced-motion: reduce) {
+  .dimensional-scroll-container,
+  .magnetic-element,
+  .gravity-scroll-item,
+  .sacred-reveal,
+  .venture-orb,
+  .ethical-toast,
+  .sacred-button,
+  .spiritual-loading,
+  .legacy-progress-bar,
+  .logo-canvas,
+  .project-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .pillar-faith,
+  .pillar-discipline,
+  .pillar-truth,
+  .venture-orb,
+  .ethical-toast,
+  .legacy-progress-bar {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Print Media Optimizations */
+@media print {
+  .dimensional-scroll-container,
+  .magnetic-element,
+  .gravity-scroll-item,
+  .sacred-reveal,
+  .venture-orb,
+  .ethical-toast,
+  .sacred-button,
+  .spiritual-loading,
+  .legacy-progress-bar,
+  .logo-canvas,
+  .project-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .magnetic-element:hover,
+  .venture-orb:hover,
+  .project-card:hover,
+  .color-harmony-palette:hover .color-swatch {
+    transform: none !important;
+    animation: none !important;
+  }
+  
+  .sacred-button::before {
+    display: none;
+  }
+}
+
+/* Spiritual Animation Performance Classes */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-contents {
+  will-change: contents;
+}
+
+.transform-gpu {
+  transform: translateZ(0);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Sacred Animation Utilities */
+.animate-spiritual-enter {
+  animation: spiritualEnter var(--duration-celestial) var(--divine-timing) both;
+}
+
+.animate-spiritual-exit {
+  animation: spiritualExit var(--duration-ethereal) var(--sacred-timing-function) both;
+}
+
+.animate-ethical-pulse {
+  animation: ethicalPulse 2s var(--divine-timing) infinite alternate;
+}
+
+.animate-legacy-glow {
+  animation: legacyGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes spiritualEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 50px, 0) scale(0.9);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes spiritualExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -50px, 0) scale(1.1);
+    filter: blur(10px);
+  }
+}
+
+@keyframes ethicalPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, #10B981 40%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, #10B981 0%, transparent);
+  }
+}
+
+@keyframes legacyGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px color-mix(in srgb, currentColor 30%, transparent);
+  }
+  50% {
+    text-shadow: 0 0 40px color-mix(in srgb, currentColor 60%, transparent),
+                 0 0 60px color-mix(in srgb, currentColor 30%, transparent);
+  }
+}
+
+/* CSS Custom Properties for Runtime Control */
+.spiritual-animation-controls {
+  /* These can be manipulated via JavaScript for dynamic control */
+  --animation-speed-multiplier: 1;
+  --dimensional-depth-level: 1;
+  --spiritual-intensity: 0.5;
+}
+
+/* Enterprise Level Error Boundaries */
+.spiritual-animation-fallback {
+  /* Fallback styles if animations fail to load */
+  transition: opacity var(--duration-sacred) ease !important;
+}
+
+/* Spiritual Animation Debug Mode */
+[data-spiritual-debug="true"] * {
+  animation-duration: 10s !important;
+  transition-duration: 10s !important;
+  outline: 1px solid rgba(255, 0, 0, 0.1) !important;
+}

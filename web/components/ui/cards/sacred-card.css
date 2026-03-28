@@ -1,0 +1,251 @@
+/* web/components/cards/sacred-card.css */
+
+.sacred-card {
+  position: relative;
+  background: var(--sacred-card-bg, linear-gradient(135deg, #1a1a2e 0%, #16213e 100%));
+  border-radius: var(--sacred-border-radius, 16px);
+  padding: var(--sacred-card-padding, 24px);
+  border: 1px solid var(--sacred-border-color, rgba(255, 255, 255, 0.1));
+  backdrop-filter: blur(10px);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+/* Spiritual Variants */
+.sacred-card--wisdom {
+  --sacred-card-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --sacred-border-color: rgba(100, 149, 237, 0.3);
+}
+
+.sacred-card--legacy {
+  --sacred-card-bg: linear-gradient(135deg, #2d5016 0%, #1a3310 100%);
+  --sacred-border-color: rgba(106, 190, 106, 0.3);
+}
+
+.sacred-card--truth {
+  --sacred-card-bg: linear-gradient(135deg, #2c1a4e 0%, #1a1033 100%);
+  --sacred-border-color: rgba(138, 43, 226, 0.3);
+}
+
+.sacred-card--discipline {
+  --sacred-card-bg: linear-gradient(135deg, #333333 0%, #1a1a1a 100%);
+  --sacred-border-color: rgba(169, 169, 169, 0.3);
+}
+
+.sacred-card--faith {
+  --sacred-card-bg: linear-gradient(135deg, #4a235a 0%, #2e1a47 100%);
+  --sacred-border-color: rgba(186, 85, 211, 0.3);
+}
+
+/* Dimensional Levels */
+.sacred-card--dimensional-1 {
+  transform-style: flat;
+  perspective: none;
+}
+
+.sacred-card--dimensional-2 {
+  transform-style: preserve-3d;
+  perspective: 500px;
+}
+
+.sacred-card--dimensional-3 {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.sacred-card--dimensional-4 {
+  transform-style: preserve-3d;
+  perspective: 1500px;
+}
+
+/* Energy Field */
+.sacred-card-energy-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--variant-color) calc(var(--spiritual-energy) * 100%), transparent) 0%,
+    transparent 70%
+  );
+  opacity: calc(var(--spiritual-energy) * 0.5);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Content Layout */
+.sacred-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sacred-content-gap, 16px);
+  height: 100%;
+}
+
+.sacred-card-header {
+  display: flex;
+  justify-content: between;
+  align-items: center;
+  gap: 12px;
+}
+
+.sacred-card-variant-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sacred-text-secondary, #a0a0a0);
+}
+
+.variant-icon {
+  font-size: 1.25rem;
+}
+
+/* Validation Badge */
+.sacred-card-validation-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.validation-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.validation-indicator.validated {
+  background: var(--sacred-success, #10b981);
+  color: white;
+}
+
+.validation-indicator.pending {
+  background: var(--sacred-warning, #f59e0b);
+  color: white;
+}
+
+.ethical-score {
+  font-size: 0.75rem;
+  color: var(--sacred-text-tertiary, #6b7280);
+}
+
+/* Body Content */
+.sacred-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sacred-body-gap, 12px);
+}
+
+/* Footer */
+.sacred-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--sacred-footer-padding, 16px);
+  border-top: 1px solid var(--sacred-border-color, rgba(255, 255, 255, 0.1));
+}
+
+/* Legacy Impact */
+.sacred-card-legacy-impact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legacy-icon {
+  font-size: 1.125rem;
+}
+
+.legacy-metrics {
+  display: flex;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--sacred-text-secondary, #a0a0a0);
+}
+
+/* Principle Indicator */
+.sacred-card-principle {
+  font-size: 0.75rem;
+  color: var(--sacred-text-tertiary, #6b7280);
+  text-transform: capitalize;
+}
+
+/* Dimensional Overlay */
+.sacred-card-dimensional-overlay {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Validation States */
+.sacred-card--validated {
+  border-color: var(--sacred-success, #10b981);
+}
+
+.sacred-card--pending {
+  border-color: var(--sacred-warning, #f59e0b);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sacred-card {
+    padding: var(--sacred-card-padding-mobile, 16px);
+    border-radius: var(--sacred-border-radius-mobile, 12px);
+  }
+  
+  .sacred-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .sacred-card-validation-badge {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .sacred-card {
+    transition: none;
+  }
+  
+  .sacred-card-energy-field {
+    transition: none;
+  }
+}
+
+/* High Contrast Theme Support */
+@media (prefers-contrast: high) {
+  .sacred-card {
+    border-width: 2px;
+  }
+  
+  .sacred-card--validated {
+    border-width: 3px;
+  }
+}

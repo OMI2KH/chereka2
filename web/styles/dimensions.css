@@ -1,0 +1,658 @@
+/* ==========================================================================
+   CHEREKA PLATFORM - DIMENSIONAL UX SYSTEM
+   Enterprise-Grade 4D Scroll Technology with Spiritual Integrity
+   Version: 1.0.0 | Sacred Ethical License
+   ========================================================================== */
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES - DIMENSIONAL VARIABLES
+   ========================================================================== */
+:root {
+  /* ==================== DIMENSIONAL CORE VARIABLES ==================== */
+  --dimensional-scale: 1;
+  --dimensional-depth: 1000px;
+  --dimensional-perspective: 1000px;
+  --dimensional-origin: 50% 50%;
+  
+  /* ==================== 4D SCROLL SYSTEM VARIABLES ==================== */
+  --scroll-4d-time-factor: 0.001;
+  --scroll-4d-depth-factor: 0.5;
+  --scroll-4d-parallax-intensity: 0.3;
+  --scroll-4d-temporal-delay: 0.1s;
+  
+  /* ==================== SPATIAL LAYERING SYSTEM ==================== */
+  --layer-orbital: 1000;
+  --layer-foreground: 100;
+  --layer-midground: 50;
+  --layer-background: 10;
+  --layer-cosmic: -100;
+  
+  /* ==================== TEMPORAL ANIMATION VARIABLES ==================== */
+  --temporal-base-duration: 0.6s;
+  --temporal-stagger-delay: 0.1s;
+  --temporal-entrance-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --temporal-exit-easing: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  
+  /* ==================== SPIRITUAL MOTION VARIABLES ==================== */
+  --motion-sacred-rhythm: 1.618;
+  --motion-harmonic-delay: calc(var(--temporal-stagger-delay) * var(--motion-sacred-rhythm));
+  --motion-organic-easing: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --motion-spiritual-flow: cubic-bezier(0.26, 0.86, 0.44, 0.985);
+  
+  /* ==================== DEPTH PERCEPTION SYSTEM ==================== */
+  --depth-foreground: translateZ(100px);
+  --depth-midground: translateZ(0px);
+  --depth-background: translateZ(-100px);
+  --depth-cosmic: translateZ(-500px);
+  
+  /* ==================== MAGNETIC SCROLL PHYSICS ==================== */
+  --magnetic-tension: 0.8;
+  --magnetic-friction: 0.9;
+  --magnetic-threshold: 0.05;
+  --magnetic-spring: 0.4;
+  
+  /* ==================== VENTURE ORB NAVIGATION ==================== */
+  --orb-radius: 300px;
+  --orb-rotation-speed: 0.002;
+  --orb-hover-scale: 1.1;
+  --orb-active-scale: 0.95;
+  
+  /* ==================== ETHICAL REDUCED MOTION ==================== */
+  --reduced-motion-scale: 0.5;
+  --reduced-motion-duration: 0.3s;
+}
+
+/* ==========================================================================
+   DIMENSIONAL CONTAINER SYSTEM
+   ========================================================================== */
+.dimensional-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  perspective: var(--dimensional-perspective);
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+.dimensional-viewport {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   4D SCROLL SYSTEM - Time-Based Parallax & Depth Perception
+   ========================================================================== */
+.scroll-4d-system {
+  position: relative;
+  width: 100%;
+  min-height: 400vh;
+  transform-style: preserve-3d;
+}
+
+.scroll-4d-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Temporal Storytelling Layers */
+.layer-temporal-past {
+  transform: var(--depth-cosmic);
+  opacity: 0.3;
+  z-index: var(--layer-cosmic);
+}
+
+.layer-temporal-present {
+  transform: var(--depth-midground);
+  opacity: 1;
+  z-index: var(--layer-midground);
+}
+
+.layer-temporal-future {
+  transform: var(--depth-foreground);
+  opacity: 0.7;
+  z-index: var(--layer-foreground);
+}
+
+/* Depth-based Parallax System */
+.parallax-depth-1 { transform: translateZ(-500px) scale(2); }
+.parallax-depth-2 { transform: translateZ(-300px) scale(1.6); }
+.parallax-depth-3 { transform: translateZ(-100px) scale(1.2); }
+.parallax-depth-4 { transform: translateZ(0px) scale(1); }
+.parallax-depth-5 { transform: translateZ(100px) scale(0.8); }
+
+/* ==========================================================================
+   3D SPATIAL INTERFACE SYSTEM
+   ========================================================================== */
+.spatial-3d-environment {
+  transform-style: preserve-3d;
+  perspective: 2000px;
+}
+
+/* Venture Orb Navigation */
+.venture-orb-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  transform-style: preserve-3d;
+}
+
+.venture-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  transition: all 0.6s var(--motion-spiritual-flow);
+  cursor: pointer;
+  z-index: var(--layer-orbital);
+}
+
+.venture-orb:hover {
+  transform: translate(-50%, -50%) scale(var(--orb-hover-scale));
+  z-index: calc(var(--layer-orbital) + 10);
+}
+
+.venture-orb:active {
+  transform: translate(-50%, -50%) scale(var(--orb-active-scale));
+}
+
+/* 3D Portfolio Gallery */
+.portfolio-3d-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  transform-style: preserve-3d;
+}
+
+.portfolio-item-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--motion-organic-easing);
+  position: relative;
+}
+
+.portfolio-item-3d:hover {
+  transform: translateY(-10px) rotateX(5deg);
+}
+
+.portfolio-item-3d::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1));
+  transform: translateZ(20px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.portfolio-item-3d:hover::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2D ENHANCED EXPERIENCE SYSTEM
+   ========================================================================== */
+
+/* Magnetic Scrolling Physics */
+.magnetic-scroll-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.magnetic-element {
+  transition: transform 0.8s var(--motion-spiritual-flow);
+  will-change: transform;
+}
+
+.magnetic-element:hover {
+  transform: scale(1.05) translateY(-5px);
+}
+
+/* Advanced Parallax Effects */
+.parallax-group {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-element {
+  position: absolute;
+  width: 100%;
+  height: 120%;
+  top: -10%;
+  left: 0;
+  will-change: transform;
+}
+
+/* Smooth Scroll Physics Enhancement */
+.smooth-scroll-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.smooth-scroll-content {
+  position: absolute;
+  width: 100%;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   1D ACCESSIBILITY MODE - Reduced Motion & Performance
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .dimensional-container {
+    perspective: none;
+    transform-style: flat;
+  }
+  
+  .scroll-4d-system,
+  .spatial-3d-environment {
+    transform-style: flat;
+    min-height: auto;
+  }
+  
+  .venture-orb,
+  .portfolio-item-3d,
+  .magnetic-element {
+    transition-duration: var(--reduced-motion-duration);
+    transform: none !important;
+  }
+  
+  .parallax-element {
+    transform: none !important;
+    position: relative;
+    height: auto;
+    top: 0;
+  }
+  
+  .scroll-4d-layer {
+    position: relative;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   GESTURE-BASED CONTROLS SYSTEM
+   ========================================================================== */
+.gesture-container {
+  touch-action: pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gesture-swipe-area {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.gesture-feedback {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.gesture-active .gesture-feedback {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   PREDICTIVE NAVIGATION SYSTEM
+   ========================================================================== */
+.predictive-nav-element {
+  position: relative;
+  transition: all 0.4s var(--motion-organic-easing);
+}
+
+.predictive-nav-element::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.3s var(--motion-organic-easing);
+}
+
+.predictive-nav-element:hover::after,
+.predictive-nav-element:focus::after {
+  width: 100%;
+}
+
+.predictive-highlight {
+  background: linear-gradient(120deg, transparent 0%, transparent 50%, rgba(255,255,255,0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-position: -100% 0;
+  transition: background-position 0.5s ease;
+}
+
+.predictive-highlight:hover {
+  background-position: 0 0;
+}
+
+/* ==========================================================================
+   CONTEXT-AWARE TRANSITIONS
+   ========================================================================== */
+.context-transition-enter {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+}
+
+.context-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: all 0.6s var(--motion-spiritual-flow);
+}
+
+.context-transition-exit {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.context-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-30px) scale(0.95);
+  transition: all 0.4s var(--temporal-exit-easing);
+}
+
+/* ==========================================================================
+   HOLOGRAPHIC PROJECTION EFFECTS
+   ========================================================================== */
+.holographic-element {
+  position: relative;
+  background: linear-gradient(135deg, 
+    rgba(255,255,255,0.1) 0%,
+    rgba(255,255,255,0.05) 50%,
+    rgba(255,255,255,0.1) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.1),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.holographic-glow {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #ff0080,
+    #ff8c00,
+    #40e0d0,
+    #ff0080
+  );
+  border-radius: inherit;
+  filter: blur(20px);
+  opacity: 0.3;
+  z-index: -1;
+  animation: holographic-rotate 10s linear infinite;
+}
+
+@keyframes holographic-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   SPIRITUAL PARTICLE SYSTEM
+   ========================================================================== */
+.spiritual-particle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 0%, transparent 70%);
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.particle-float {
+  animation: particle-float 6s ease-in-out infinite;
+}
+
+.particle-orbital {
+  animation: particle-orbital 8s linear infinite;
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(0, -20px, 0) scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+@keyframes particle-orbital {
+  0% {
+    transform: rotate(0deg) translateX(50px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(50px) rotate(-360deg);
+  }
+}
+
+/* ==========================================================================
+   PERFORMANCE OPTIMIZATIONS
+   ========================================================================== */
+.performance-optimized {
+  /* Hardware Acceleration */
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  
+  /* Will-change hints for browsers */
+  will-change: transform, opacity;
+  
+  /* Containment for performance */
+  contain: layout style paint;
+}
+
+.contain-strict {
+  contain: strict;
+}
+
+.contain-content {
+  contain: content;
+}
+
+/* ==========================================================================
+   HIGH CONTRAST & ACCESSIBILITY THEMES
+   ========================================================================== */
+@media (prefers-contrast: high) {
+  .dimensional-container {
+    --dimensional-perspective: 500px;
+  }
+  
+  .venture-orb {
+    border: 2px solid currentColor;
+  }
+  
+  .holographic-element {
+    backdrop-filter: none;
+    background: transparent;
+    border: 2px solid currentColor;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .dimensional-container {
+    --dimensional-depth: 800px;
+  }
+  
+  .holographic-glow {
+    opacity: 0.2;
+  }
+}
+
+/* ==========================================================================
+   PRINT OPTIMIZATIONS
+   ========================================================================== */
+@media print {
+  .dimensional-container,
+  .scroll-4d-system,
+  .spatial-3d-environment {
+    transform: none !important;
+    perspective: none !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+  
+  .venture-orb,
+  .parallax-element,
+  .gesture-feedback,
+  .spiritual-particle {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   ENTERPRISE RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* Mobile First - 1D Experience */
+.dimensional-system {
+  --dimensional-scale: 0.8;
+  --dimensional-perspective: 500px;
+}
+
+/* Tablet - 2D Enhanced */
+@media (min-width: 768px) {
+  .dimensional-system {
+    --dimensional-scale: 0.9;
+    --dimensional-perspective: 750px;
+  }
+  
+  .venture-orb-container {
+    --orb-radius: 200px;
+  }
+}
+
+/* Desktop - 3D Spatial */
+@media (min-width: 1024px) {
+  .dimensional-system {
+    --dimensional-scale: 1;
+    --dimensional-perspective: 1000px;
+  }
+  
+  .venture-orb-container {
+    --orb-radius: 300px;
+  }
+}
+
+/* Large Desktop - 4D Immersive */
+@media (min-width: 1440px) {
+  .dimensional-system {
+    --dimensional-perspective: 1500px;
+    --scroll-4d-parallax-intensity: 0.5;
+  }
+  
+  .venture-orb-container {
+    --orb-radius: 400px;
+  }
+}
+
+/* Ultra-wide - Cosmic Experience */
+@media (min-width: 1920px) {
+  .dimensional-system {
+    --dimensional-perspective: 2000px;
+    --scroll-4d-parallax-intensity: 0.7;
+  }
+}
+
+/* ==========================================================================
+   SPIRITUAL ANIMATION UTILITIES
+   ========================================================================== */
+.sacred-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s var(--motion-spiritual-flow);
+}
+
+.sacred-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.legacy-cascade > * {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.6s var(--motion-spiritual-flow);
+}
+
+.legacy-cascade.revealed > *:nth-child(1) { transition-delay: 0.1s; }
+.legacy-cascade.revealed > *:nth-child(2) { transition-delay: 0.2s; }
+.legacy-cascade.revealed > *:nth-child(3) { transition-delay: 0.3s; }
+.legacy-cascade.revealed > *:nth-child(4) { transition-delay: 0.4s; }
+.legacy-cascade.revealed > *:nth-child(5) { transition-delay: 0.5s; }
+
+.legacy-cascade.revealed > * {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   ENTERPRISE DEBUG MODE
+   ========================================================================== */
+.debug-dimensional .dimensional-container {
+  outline: 1px solid #ff0066;
+}
+
+.debug-dimensional .scroll-4d-layer {
+  outline: 1px solid #00ff99;
+}
+
+.debug-dimensional .venture-orb {
+  outline: 1px solid #ffcc00;
+}
+
+/* ==========================================================================
+   LOADING & PROGRESS INDICATORS
+   ========================================================================== */
+.dimensional-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  z-index: 9999;
+}
+
+.dimensional-loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9998;
+}
+
+/* ==========================================================================
+   END OF DIMENSIONAL UX SYSTEM
+   Sacred Ethical License - Use with Spiritual Integrity
+   ========================================================================== */

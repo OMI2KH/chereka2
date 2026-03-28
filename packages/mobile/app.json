@@ -1,0 +1,186 @@
+{
+  "expo": {
+    "name": "Chereka Platform",
+    "slug": "chereka-mobile",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "chereka",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash/sacred-splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0A0A",
+      "dark": {
+        "image": "./assets/splash/sacred-splash-dark.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#0A0A0A"
+      }
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.chereka.platform",
+      "buildNumber": "2.0.0",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Chereka uses camera for AR venture visualization and sacred geometry capture",
+        "NSLocationWhenInUseUsageDescription": "Used for cultural context awareness and location-based spiritual content",
+        "NSFaceIDUsageDescription": "Secure authentication using biometric spiritual verification",
+        "NSPhotoLibraryUsageDescription": "Access photos for mockup generation and portfolio showcase",
+        "UIBackgroundModes": [
+          "remote-notification",
+          "processing"
+        ]
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0A0A"
+      },
+      "package": "com.chereka.platform",
+      "versionCode": 200,
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "VIBRATE",
+        "com.android.vending.BILLING",
+        "com.google.android.c2dm.permission.RECEIVE"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "${GOOGLE_MAPS_API_KEY}"
+        }
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Chereka to access your camera for AR venture visualization and sacred geometry capture."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Chereka to access your location for cultural context-aware spiritual experiences."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#8B5CF6",
+          "defaultChannel": "spiritual-alerts"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static",
+            "deploymentTarget": "15.1"
+          },
+          "android": {
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 34,
+            "buildToolsVersion": "34.0.0",
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "packagingOptions": {
+              "pickFirst": [
+                "**/libc++_shared.so"
+              ]
+            }
+          }
+        }
+      ],
+      [
+        "expo-font"
+      ],
+      [
+        "expo-secure-store"
+      ],
+      [
+        "expo-router",
+        {
+          "origin": "chereka://"
+        }
+      ],
+      [
+        "expo-updates",
+        {
+          "username": "chereka-platform"
+        }
+      ]
+    ],
+    "experiments": {
+      "tsconfigPaths": true,
+      "typedRoutes": true,
+      "reactNativeGestureHandler": true,
+      "reactNativeScreens": true,
+      "fabric": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "chereka-project-id"
+      },
+      "SPIRITUAL_AI_API_KEY": "${SPIRITUAL_AI_API_KEY}",
+      "ETHICAL_VALIDATION_ENDPOINT": "${ETHICAL_VALIDATION_ENDPOINT}",
+      "SACRED_GEOMETRY_ENGINE": "${SACRED_GEOMETRY_ENGINE}",
+      "DIMENSIONAL_SCROLL_CONFIG": "${DIMENSIONAL_SCROLL_CONFIG}",
+      "VENTURE_ECOSYSTEM_DB": "${VENTURE_ECOSYSTEM_DB}",
+      "BRAND_STUDIO_AI_MODEL": "${BRAND_STUDIO_AI_MODEL}",
+      "MOCKUP_GENERATION_ENGINE": "${MOCKUP_GENERATION_ENGINE}",
+      "PAYMENT_GATEWAY_CONFIG": "${PAYMENT_GATEWAY_CONFIG}",
+      "CULTURAL_CONTEXT_API": "${CULTURAL_CONTEXT_API}",
+      "LEGACY_BUILDING_MODE": "${LEGACY_BUILDING_MODE}"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/chereka-project-id",
+      "fallbackToCacheTimeout": 3000,
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "codeSigningCertificate": "./code-signing/certificate.pem",
+      "codeSigningMetadata": {
+        "keyid": "main",
+        "alg": "rsa-v1_5-sha256"
+      }
+    },
+    "notification": {
+      "icon": "./assets/notification-icon.png",
+      "color": "#8B5CF6",
+      "iosDisplayInForeground": true,
+      "androidMode": "default"
+    },
+    "androidNavigationBar": {
+      "backgroundColor": "#0A0A0A",
+      "barStyle": "light-content"
+    },
+    "androidStatusBar": {
+      "backgroundColor": "#0A0A0A",
+      "barStyle": "light-content",
+      "hidden": false,
+      "translucent": false
+    },
+    "primaryColor": "#8B5CF6"
+  }
+}

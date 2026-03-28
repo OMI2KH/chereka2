@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json.schemastore.org/prettierrc",
+  "version": "3.0.0",
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "printWidth": 100,
+  "trailingComma": "es5",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "arrowParens": "avoid",
+  "proseWrap": "always",
+  "htmlWhitespaceSensitivity": "css",
+  "quoteProps": "as-needed",
+  "endOfLine": "lf",
+  "embeddedLanguageFormatting": "auto",
+  "singleAttributePerLine": false,
+  
+  "overrides": [
+    {
+      "files": "**/*.json",
+      "options": {
+        "parser": "json",
+        "tabWidth": 2,
+        "printWidth": 80
+      }
+    },
+    {
+      "files": "**/*.md",
+      "options": {
+        "parser": "markdown",
+        "proseWrap": "always",
+        "printWidth": 80,
+        "embeddedLanguageFormatting": "off"
+      }
+    },
+    {
+      "files": "**/*.yml",
+      "options": {
+        "parser": "yaml",
+        "tabWidth": 2,
+        "singleQuote": true
+      }
+    },
+    {
+      "files": "**/*.html",
+      "options": {
+        "parser": "html",
+        "printWidth": 100,
+        "htmlWhitespaceSensitivity": "strict"
+      }
+    },
+    {
+      "files": ["**/*.css", "**/*.scss", "**/*.less"],
+      "options": {
+        "parser": "css",
+        "printWidth": 100,
+        "singleQuote": false
+      }
+    },
+    {
+      "files": "**/*.js",
+      "options": {
+        "parser": "babel"
+      }
+    },
+    {
+      "files": "**/*.ts",
+      "options": {
+        "parser": "typescript"
+      }
+    },
+    {
+      "files": "**/*.tsx",
+      "options": {
+        "parser": "typescript"
+      }
+    },
+    {
+      "files": "**/*.jsx",
+      "options": {
+        "parser": "babel"
+      }
+    },
+    {
+      "files": ["**/sacred-*.js", "**/ethical-*.js", "**/spiritual-*.js"],
+      "options": {
+        "printWidth": 90,
+        "singleQuote": true,
+        "semi": true,
+        "trailingComma": "all"
+      }
+    },
+    {
+      "files": ["**/dimensional-*.js", "**/venture-*.js", "**/portfolio-*.js"],
+      "options": {
+        "printWidth": 110,
+        "bracketSameLine": true
+      }
+    },
+    {
+      "files": ["**/manifesto.md", "**/ethical-guidelines.md", "**/spiritual-manifesto.md"],
+      "options": {
+        "printWidth": 70,
+        "proseWrap": "always"
+      }
+    }
+  ],
+
+  "plugins": [
+    "@trivago/prettier-plugin-sort-imports",
+    "prettier-plugin-tailwindcss",
+    "prettier-plugin-jsdoc",
+    "prettier-plugin-organize-imports"
+  ],
+
+  "importOrder": [
+    "^react",
+    "^next",
+    "^@core",
+    "^@shared",
+    "^@studio",
+    "^@backend",
+    "^@web",
+    "^@packages",
+    "^[./]"
+  ],
+  "importOrderSeparation": true,
+  "importOrderSortSpecifiers": true,
+  "importOrderCaseInsensitive": true,
+
+  "jsdocParser": true,
+  "jsdocPrintWidth": 80,
+  "tsdoc": true,
+
+  "tailwindFunctions": ["clsx", "cn", "twMerge"],
+  "tailwindConfig": "./web/tailwind.config.js",
+
+  "ethical": {
+    "codeStandards": "sacred",
+    "formattingLevel": "enterprise",
+    "spiritualAlignment": true
+  },
+
+  "spiritual": {
+    "formattingPrinciples": [
+      "clarity",
+      "harmony",
+      "balance",
+      "precision"
+    ],
+    "sacredSpacing": true,
+    "dimensionalAlignment": true
+  },
+
+  "documentation": {
+    "autoGenerate": true,
+    "includeTypes": true,
+    "jsdocStyle": "full"
+  },
+
+  "enterprise": {
+    "teamSize": "large",
+    "codeReviewReady": true,
+    "ciCdCompatible": true,
+    "versionControlFriendly": true
+  }
+}

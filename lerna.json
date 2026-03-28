@@ -1,0 +1,216 @@
+{
+  "$schema": "node_modules/lerna/schemas/lerna-schema.json",
+  "version": "1.0.0",
+  "npmClient": "npm",
+  "command": {
+    "publish": {
+      "conventionalCommits": true,
+      "message": "chore(release): publish spiritual technology update [skip ci]",
+      "verifyAccess": true,
+      "verifyRegistry": true,
+      "preDistTag": "spiritual",
+      "distTag": "ethical",
+      "yes": true,
+      "ignoreChanges": [
+        "**/__tests__/**",
+        "**/*.md",
+        "**/.env*",
+        "**/ethical-validation-report.json",
+        "**/spiritual-analytics-report.json",
+        "**/mockup-exports/**",
+        "**/venture-optimization-report.json"
+      ],
+      "preid": "sacred",
+      "changelogPreset": "conventionalcommits"
+    },
+    "run": {
+      "npmClient": "npm",
+      "args": ["--parallel"],
+      "stream": true
+    },
+    "bootstrap": {
+      "npmClientArgs": [
+        "--no-package-lock",
+        "--legacy-peer-deps",
+        "--strict-peer-dependencies=false"
+      ],
+      "hoist": true,
+      "ignore": "**/__tests__/**",
+      "forceLocal": true
+    },
+    "init": {
+      "exact": true
+    }
+  },
+  "packages": [
+    "web",
+    "backend", 
+    "studio",
+    "shared",
+    "packages/mobile",
+    "packages/studio",
+    "packages/shared"
+  ],
+  "stream": true,
+  "concurrency": 8,
+  "progress": true,
+  "npmClientArgs": ["--audit", "--fund", "--progress"],
+  "ignore": ["**/__tests__/**", "**/__mocks__/**"],
+  "useWorkspaces": true,
+  "useNx": true,
+  "nx": {
+    "targetDefaults": {
+      "build": {
+        "dependsOn": ["^build", "^validate:ethical"],
+        "inputs": ["production", "^production"]
+      },
+      "test": {
+        "dependsOn": ["build"],
+        "inputs": ["default", "^production"]
+      },
+      "lint": {
+        "dependsOn": ["^build"],
+        "inputs": ["default", "^production"]
+      },
+      "dev": {
+        "dependsOn": ["^build"],
+        "cache": false
+      },
+      "validate:ethical": {
+        "dependsOn": ["^build"],
+        "inputs": ["ethical", "^production"]
+      },
+      "analytics:spiritual": {
+        "dependsOn": ["^build"],
+        "inputs": ["spiritual", "^production"]
+      }
+    },
+    "affected": {
+      "defaultBase": "main"
+    },
+    "tasksRunnerOptions": {
+      "default": {
+        "runner": "nx/tasks-runners/default",
+        "options": {
+          "cacheableOperations": [
+            "build",
+            "test", 
+            "lint",
+            "type-check",
+            "validate:ethical",
+            "analytics:spiritual"
+          ],
+          "parallel": 4,
+          "cacheDirectory": ".nx/cache"
+        }
+      }
+    }
+  },
+  "workspaces": {
+    "packages": [
+      "web",
+      "backend",
+      "studio", 
+      "shared",
+      "packages/mobile",
+      "packages/studio",
+      "packages/shared"
+    ],
+    "nohoist": [
+      "**/three",
+      "**/gsap",
+      "**/framer-motion",
+      "**/next",
+      "**/react-dom",
+      "**/webpack"
+    ]
+  },
+  "release": {
+    "plugins": [
+      "@lerna/conventional-commits",
+      "@lerna/version",
+      "@lerna/publish"
+    ],
+    "changelog": {
+      "preset": "conventionalcommits",
+      "releaseCommitMessageFormat": "chore(release): spiritual technology v{{currentTag}} [skip ci]"
+    },
+    "preid": "sacred",
+    "signGitTag": true,
+    "signGitCommit": true,
+    "allowBranch": ["main", "spiritual/*", "ethical/*", "venture/*"],
+    "conventionalCommits": true,
+    "message": "chore(release): spiritual technology ecosystem update",
+    "npmTag": "ethical",
+    "createRelease": "github",
+    "githubRelease": true,
+    "push": true,
+    "yes": true
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "ethical"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chereka/platform.git",
+    "directory": "packages"
+  },
+  "registry": "https://registry.npmjs.org/",
+  "hoist": {
+    "patterns": [
+      "*"
+    ],
+    "ignore": [
+      "**/three",
+      "**/gsap", 
+      "**/framer-motion",
+      "**/next",
+      "**/react-dom"
+    ]
+  },
+  "cache": {
+    "enabled": true,
+    "directory": ".lerna/cache",
+    "strategy": "content",
+    "compression": "gzip"
+  },
+  "lifecycle": {
+    "preversion": "npm run validate:ethical",
+    "version": "npm run analytics:spiritual",
+    "postversion": "npm run optimize:ventures",
+    "prepublish": "npm run build:sacred",
+    "postpublish": "npm run generate:mockups"
+  },
+  "ethical": {
+    "validation": {
+      "prePublish": true,
+      "preVersion": true,
+      "preBuild": true
+    },
+    "compliance": {
+      "spiritual": true,
+      "cultural": true,
+      "generational": true
+    }
+  },
+  "spiritual": {
+    "releaseChannels": {
+      "sacred": "pre-release",
+      "ethical": "latest", 
+      "legacy": "long-term-support"
+    },
+    "versioning": {
+      "strategy": "generational",
+      "increment": "spiritual-impact"
+    }
+  },
+  "venture": {
+    "ecosystem": {
+      "maxVentures": 10,
+      "sharedDependencies": true,
+      "crossVentureOptimization": true
+    }
+  }
+}

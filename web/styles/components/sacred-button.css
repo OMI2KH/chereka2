@@ -1,0 +1,325 @@
+/* web/styles/components/sacred-button.css */
+
+.sacred-button {
+  /* Base Spiritual Properties */
+  --sacred-primary: hsl(210, 80%, 50%);
+  --sacred-secondary: hsl(280, 60%, 45%);
+  --sacred-energy: hsl(55, 100%, 60%);
+  --ethical-border: hsl(120, 60%, 45%);
+  --cultural-accent: hsl(30, 80%, 55%);
+  
+  /* Spiritual Timing */
+  --animation-sacred: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  --animation-ethical: 0.4s ease-in-out;
+  --animation-cultural: 0.8s ease;
+  
+  /* Dimensional Properties */
+  --depth-level: 0;
+  --spiritual-glow: 0;
+  --energy-pulse: 0;
+  
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--animation-sacred);
+  overflow: hidden;
+  isolation: isolate;
+  
+  /* Spiritual Depth */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Variant System */
+.sacred-button--primary {
+  background: linear-gradient(135deg, var(--sacred-primary), var(--sacred-secondary));
+  color: white;
+  box-shadow: 
+    0 4px 14px 0 rgba(0, 0, 0, 0.1),
+    0 2px 4px 0 rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.sacred-button--secondary {
+  background: transparent;
+  color: var(--sacred-primary);
+  border: 2px solid var(--sacred-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.sacred-button--sacred {
+  background: radial-gradient(circle at center, var(--sacred-energy), transparent 70%);
+  color: hsl(210, 50%, 20%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Size System */
+.sacred-button--small {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  min-height: 2rem;
+}
+
+.sacred-button--medium {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  min-height: 2.5rem;
+}
+
+.sacred-button--large {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  min-height: 3rem;
+}
+
+.sacred-button--sacred-size {
+  padding: 1rem 2.5rem;
+  font-size: 1.25rem;
+  min-height: 3.5rem;
+  border-radius: 1rem;
+}
+
+/* Intent System */
+.sacred-button--intent-blessing {
+  --sacred-primary: hsl(210, 80%, 50%);
+  --sacred-energy: hsl(210, 100%, 70%);
+}
+
+.sacred-button--intent-protection {
+  --sacred-primary: hsl(0, 70%, 45%);
+  --sacred-energy: hsl(0, 100%, 70%);
+}
+
+.sacred-button--intent-growth {
+  --sacred-primary: hsl(120, 60%, 45%);
+  --sacred-energy: hsl(120, 100%, 70%);
+}
+
+.sacred-button--intent-healing {
+  --sacred-primary: hsl(280, 60%, 55%);
+  --sacred-energy: hsl(280, 100%, 80%);
+}
+
+.sacred-button--intent-wisdom {
+  --sacred-primary: hsl(240, 70%, 50%);
+  --sacred-energy: hsl(240, 100%, 70%);
+}
+
+/* Spiritual Energy Effects */
+.sacred-button__energy-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at center,
+    var(--sacred-energy) 0%,
+    transparent calc(20% + (var(--energy-level, 0) * 30%))
+  );
+  opacity: calc(var(--energy-level, 0) * 0.3);
+  transition: opacity var(--animation-sacred);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Hover & Focus States */
+.sacred-button:not(.sacred-button--disabled):not(.sacred-button--loading):hover {
+  transform: translateY(-2px) scale(1.02);
+  --depth-level: 1;
+  --spiritual-glow: 0.2;
+}
+
+.sacred-button:not(.sacred-button--disabled):not(.sacred-button--loading):focus {
+  outline: 2px solid var(--sacred-energy);
+  outline-offset: 2px;
+  --depth-level: 0.5;
+}
+
+.sacred-button:not(.sacred-button--disabled):not(.sacred-button--loading):active {
+  transform: translateY(0) scale(0.98);
+  --depth-level: -0.5;
+}
+
+/* Animation Levels */
+.sacred-button--animation-dynamic {
+  animation: sacred-pulse 3s ease-in-out infinite;
+}
+
+.sacred-button--animation-harmonious:hover {
+  animation: sacred-float 2s ease-in-out infinite;
+}
+
+.sacred-button--animation-subtle:hover {
+  transform: translateY(-1px);
+}
+
+/* Disabled & Loading States */
+.sacred-button--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.sacred-button--loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.sacred-button--loading .sacred-button__content {
+  opacity: 0.7;
+}
+
+/* Validation States */
+.sacred-button--invalid {
+  border-color: hsl(0, 70%, 50%);
+  box-shadow: 0 0 0 2px hsl(0, 70%, 50%, 0.2);
+}
+
+.sacred-button--validating {
+  animation: sacred-validation-pulse 1.5s ease-in-out infinite;
+}
+
+/* Content Layout */
+.sacred-button__content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 1;
+}
+
+.sacred-button__symbol {
+  font-size: 1.2em;
+  transition: transform var(--animation-sacred);
+}
+
+.sacred-button:hover .sacred-button__symbol {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* Loading Container */
+.sacred-button__loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* Validation Message */
+.sacred-button__validation-message {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* Spiritual Animations */
+@keyframes sacred-pulse {
+  0%, 100% { --energy-level: 0.3; }
+  50% { --energy-level: 0.7; }
+}
+
+@keyframes sacred-float {
+  0%, 100% { transform: translateY(-2px) scale(1.02); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+
+@keyframes sacred-validation-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Cultural Context Adaptations */
+.sacred-button--cultural-eastern {
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.sacred-button--cultural-african {
+  border-radius: 1rem;
+  font-weight: 700;
+}
+
+.sacred-button--cultural-indigenous {
+  border-radius: 2rem;
+  border-width: 3px;
+}
+
+/* Spiritual Alignment Variations */
+.sacred-button--alignment-heightened {
+  --spiritual-glow: 0.4;
+}
+
+.sacred-button--alignment-grounded {
+  border-width: 3px;
+  font-weight: 700;
+}
+
+.sacred-button--alignment-transcendent {
+  background: linear-gradient(135deg, 
+    hsl(280, 80%, 60%), 
+    hsl(320, 70%, 55%), 
+    hsl(210, 80%, 50%)
+  );
+  background-size: 200% 200%;
+  animation: transcendent-shift 4s ease-in-out infinite;
+}
+
+@keyframes transcendent-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* High Contrast & Accessibility */
+@media (prefers-contrast: high) {
+  .sacred-button {
+    border-width: 2px;
+  }
+  
+  .sacred-button--primary {
+    background: var(--sacred-primary);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .sacred-button {
+    transition: none;
+    animation: none;
+  }
+  
+  .sacred-button__energy-glow {
+    display: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .sacred-button {
+    background: white !important;
+    color: black !important;
+    border: 1px solid black !important;
+    box-shadow: none !important;
+  }
+  
+  .sacred-button__energy-glow {
+    display: none;
+  }
+}

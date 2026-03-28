@@ -1,0 +1,239 @@
+{
+  "name": "@chereka/studio-mockup-exports",
+  "version": "2.0.0",
+  "description": "Enterprise-Grade AI Mockup Export System with Spiritual Compliance & Dimensional Technology",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./ethical-validator": {
+      "import": "./dist/ethical-validator.js",
+      "require": "./dist/ethical-validator.cjs",
+      "types": "./dist/ethical-validator.d.ts"
+    },
+    "./dimensional-renderer": {
+      "import": "./dist/dimensional-renderer.js",
+      "require": "./dist/dimensional-renderer.cjs",
+      "types": "./dist/dimensional-renderer.d.ts"
+    },
+    "./spiritual-composer": {
+      "import": "./dist/spiritual-composer.js",
+      "require": "./dist/spiritual-composer.cjs",
+      "types": "./dist/spiritual-composer.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "templates",
+    "presets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "turbo run build:spiritual --filter=@chereka/studio-mockup-exports",
+    "build:enterprise": "turbo run build:enterprise --filter=@chereka/studio-mockup-exports",
+    "dev": "turbo run dev:dimensional --filter=@chereka/studio-mockup-exports",
+    "test": "turbo run test:spiritual --filter=@chereka/studio-mockup-exports",
+    "test:ethical": "turbo run validate:ethical --filter=@chereka/studio-mockup-exports",
+    "test:cultural": "turbo run scan:cultural --filter=@chereka/studio-mockup-exports",
+    "lint": "turbo run lint:ethical --filter=@chereka/studio-mockup-exports",
+    "generate:mockups": "turbo run generate:mockups --filter=@chereka/studio-mockup-exports",
+    "export:legacy": "node --loader ts-node/esm ./scripts/legacy-export.ts",
+    "export:dimensional": "node --loader ts-node/esm ./scripts/dimensional-render.ts",
+    "validate:spiritual": "turbo run validate:spiritual --filter=@chereka/studio-mockup-exports",
+    "audit:security": "turbo run audit:security --filter=@chereka/studio-mockup-exports",
+    "clean": "turbo run clean:spiritual --filter=@chereka/studio-mockup-exports"
+  },
+  "dependencies": {
+    "@chereka/ai-branding-core": "^2.0.0",
+    "@chereka/dimensional-engine": "^2.0.0",
+    "@chereka/ethical-validator": "^2.0.0",
+    "@chereka/spiritual-composer": "^2.0.0",
+    "@chereka/venture-ecosystem": "^2.0.0",
+    "@chereka/cultural-context": "^2.0.0",
+    "@chereka/legacy-builder": "^2.0.0",
+    "sharp": "^0.32.0",
+    "canvas": "^2.11.2",
+    "gl": "^7.1.6",
+    "three": "^0.158.0",
+    "@react-three/fiber": "^8.15.11",
+    "@react-three/drei": "^9.85.0",
+    "framer-motion": "^10.16.4",
+    "gsap": "^3.12.2",
+    "chroma-js": "^2.4.2",
+    "tinycolor2": "^1.6.0",
+    "jsdom": "^22.1.0",
+    "pdf-lib": "^1.17.1",
+    "svg-to-pdfkit": "^0.1.8",
+    "archiver": "^5.3.1",
+    "unzipper": "^0.10.14",
+    "image-size": "^1.1.1",
+    "exifr": "^7.1.3",
+    "heic-convert": "^1.2.4",
+    "gifencoder": "^2.0.1",
+    "gif-frames": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0",
+    "@types/sharp": "^0.32.0",
+    "@types/three": "^0.158.0",
+    "@types/chroma-js": "^2.4.0",
+    "@types/tinycolor2": "^1.4.3",
+    "@types/jsdom": "^21.1.0",
+    "@types/pdf-lib": "^1.4.1",
+    "@types/archiver": "^5.3.1",
+    "typescript": "^5.2.0",
+    "ts-node": "^10.9.0",
+    "tsx": "^4.0.0",
+    "vitest": "^0.34.0",
+    "@vitest/ui": "^0.34.0",
+    "@testing-library/jest-dom": "^6.1.0",
+    "eslint-config-chereka": "^2.0.0",
+    "prettier-config-chereka": "^2.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "next": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=18.17.0",
+    "npm": ">=9.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chereka-platform/studio.git",
+    "directory": "packages/mockup-exports"
+  },
+  "keywords": [
+    "chereka",
+    "mockup",
+    "export",
+    "ai",
+    "spiritual",
+    "ethical",
+    "dimensional",
+    "enterprise",
+    "branding",
+    "3d",
+    "ar",
+    "vr",
+    "legacy",
+    "cultural",
+    "sacred"
+  ],
+  "author": {
+    "name": "Chereka Spiritual Technology",
+    "email": "ethics@chereka-platform.com",
+    "url": "https://chereka-platform.com"
+  },
+  "contributors": [
+    {
+      "name": "Chereka Ethical AI Board",
+      "email": "ai-ethics@chereka-platform.com"
+    },
+    {
+      "name": "Chereka Cultural Council",
+      "email": "cultural@chereka-platform.com"
+    }
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/chereka-platform/studio/issues",
+    "email": "security@chereka-platform.com"
+  },
+  "homepage": "https://chereka-platform.com/studio/mockup-exports",
+  "funding": {
+    "type": "ethical-technology",
+    "url": "https://chereka-platform.com/funding"
+  },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://registry.chereka-platform.com",
+    "tag": "enterprise"
+  },
+  "release": {
+    "branches": [
+      "main",
+      "enterprise",
+      "legacy"
+    ]
+  },
+  "config": {
+    "ethicalCompliance": {
+      "level": "ENTERPRISE_SPIRITUAL",
+      "validation": "REQUIRED_PRE_EXPORT",
+      "audit": "CONTINUOUS"
+    },
+    "dimensionalSupport": {
+      "2d": "FULL",
+      "3d": "ADVANCED",
+      "4d": "EXPERIMENTAL",
+      "ar": "PRODUCTION_READY",
+      "vr": "BETA"
+    },
+    "exportFormats": {
+      "raster": ["png", "jpg", "webp", "avif", "heic"],
+      "vector": ["svg", "pdf", "eps"],
+      "interactive": ["html", "react", "vue", "web-components"],
+      "dimensional": ["glb", "gltf", "obj", "stl", "usdz"],
+      "animation": ["gif", "mp4", "webm", "lottie"]
+    },
+    "culturalContext": {
+      "regions": ["global", "africa", "ethiopia", "middle-east", "asia", "europe", "americas"],
+      "languages": ["en", "am", "fr", "ar", "es", "zh"],
+      "religions": ["christianity", "islam", "judaism", "hinduism", "buddhism", "traditional"]
+    },
+    "legacyBuilding": {
+      "generations": 7,
+      "sustainability": true,
+      "culturalPreservation": true,
+      "knowledgeTransmission": true
+    }
+  },
+  "chereka": {
+    "spiritualCompliance": {
+      "faithRespect": "ALL_FAITHS_PROTECTED",
+      "disciplineEnforcement": "STRICT_ETHICAL_BOUNDARIES",
+      "truthVerification": "AUTOMATED_FACT_CHECKING"
+    },
+    "enterpriseFeatures": {
+      "mockupTemplates": 100,
+      "industryCategories": 15,
+      "platformVariations": 40,
+      "culturalAdaptations": 12,
+      "dimensionalExports": 8
+    },
+    "aiCapabilities": {
+      "contentPlacement": "INTELLIGENT_AUTOMATION",
+      "brandConsistency": "REAL_TIME_VALIDATION",
+      "responsiveDesign": "MULTI_DEVICE_SIMULATION",
+      "culturalSensitivity": "CONTINUOUS_MONITORING"
+    },
+    "technicalSpecs": {
+      "maxResolution": "8K_UHD",
+      "colorDepth": "16BIT_PER_CHANNEL",
+      "animationFps": 120,
+      "3dPolygonCount": "10M_POLYGONS",
+      "arTracking": "MARKERLESS_6DOF"
+    }
+  },
+  "volta": {
+    "node": "18.17.0",
+    "npm": "9.6.7"
+  }
+}

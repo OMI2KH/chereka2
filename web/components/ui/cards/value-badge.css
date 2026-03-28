@@ -1,0 +1,206 @@
+/* Value Badge - Sacred Design System Component */
+
+.value-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: all 0.3s var(--ease-sacred);
+  background: var(--sacred-surface-primary);
+  backdrop-filter: blur(10px);
+  isolation: isolate;
+  user-select: none;
+  box-shadow: 
+    var(--shadow-sacred-subtle),
+    inset 0 1px 0 var(--sacred-glow-soft);
+}
+
+/* Intensity Variations */
+.value-badge--low {
+  --value-color-soft: var(--sacred-color-soft);
+  opacity: 0.9;
+}
+
+.value-badge--medium {
+  --value-color-standard: var(--sacred-color-standard);
+  font-weight: 700;
+}
+
+.value-badge--high {
+  --value-color-intense: var(--sacred-color-intense);
+  font-weight: 800;
+  text-shadow: 0 1px 2px var(--sacred-glow-medium);
+}
+
+.value-badge--sacred {
+  --value-color-sacred: var(--sacred-color-divine);
+  font-weight: 900;
+  text-shadow: 0 2px 4px var(--sacred-glow-intense);
+}
+
+/* Size Variations */
+.value-badge--small {
+  min-height: 24px;
+  gap: var(--space-1);
+}
+
+.value-badge--medium {
+  min-height: 32px;
+  gap: var(--space-2);
+}
+
+.value-badge--large {
+  min-height: 40px;
+  gap: var(--space-3);
+}
+
+/* Cultural Context Styling */
+.value-badge--ethiopian {
+  --cultural-ethiopian-accent: var(--color-ethiopian-gold);
+  --cultural-ethiopian-primary: var(--color-ethiopian-green);
+}
+
+.value-badge--eastern {
+  --cultural-eastern-accent: var(--color-eastern-crimson);
+  --cultural-eastern-primary: var(--color-eastern-silk);
+}
+
+.value-badge--western {
+  --cultural-western-accent: var(--color-western-silver);
+  --cultural-western-primary: var(--color-western-blue);
+}
+
+.value-badge--global {
+  --cultural-global-accent: var(--color-global-neutral);
+}
+
+/* Validation States */
+.value-badge--pending {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+}
+
+.value-badge--validated {
+  opacity: 1;
+  filter: none;
+}
+
+.value-badge--active {
+  transform: scale(0.95);
+  box-shadow: 
+    0 0 30px var(--sacred-glow-intense),
+    inset 0 1px 0 var(--sacred-glow-soft);
+}
+
+/* Legacy Impact Styling */
+.value-badge--legacy {
+  background: linear-gradient(
+    135deg,
+    var(--legacy-color-primary),
+    var(--sacred-surface-primary)
+  );
+}
+
+/* Validation Indicator */
+.value-badge-validation {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+}
+
+.validation-dot {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--sacred-surface-primary);
+}
+
+/* Legacy Indicator */
+.value-badge-legacy {
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--legacy-color-primary);
+  opacity: 0.8;
+}
+
+/* Spiritual Aura Effect */
+.value-badge-aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at center,
+    transparent 30%,
+    currentColor 100%
+  );
+  opacity: 0.3;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Text Styling */
+.value-badge-text {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .value-badge {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .value-badge-aura {
+    display: none;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .value-badge {
+    border-width: 2px;
+    background: var(--sacred-surface-solid);
+  }
+  
+  .value-badge-aura {
+    display: none;
+  }
+}
+
+/* Dark Mode Optimizations */
+@media (prefers-color-scheme: dark) {
+  .value-badge {
+    background: var(--sacred-surface-dark);
+    box-shadow: 
+      var(--shadow-sacred-dark),
+      inset 0 1px 0 var(--sacred-glow-dark);
+  }
+}
+
+/* Print Optimizations */
+@media print {
+  .value-badge {
+    background: white !important;
+    color: black !important;
+    border: 1px solid black !important;
+    box-shadow: none !important;
+  }
+  
+  .value-badge-aura,
+  .value-badge-validation,
+  .value-badge-legacy {
+    display: none;
+  }
+}

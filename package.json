@@ -1,0 +1,161 @@
+{
+  "name": "chereka-platform",
+  "version": "1.0.0",
+  "description": "Enterprise Spiritual Technology Platform - Combining cutting-edge technical innovation with deep spiritual integrity",
+  "private": true,
+  "workspaces": [
+    "web",
+    "backend",
+    "studio",
+    "shared",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev --parallel",
+    "build": "turbo build",
+    "build:sacred": "node scripts/build-sacred.js",
+    "deploy:ethical": "node scripts/deploy-ethical.js",
+    "test": "turbo test",
+    "test:spiritual": "node scripts/test-spiritual.js",
+    "lint": "turbo lint",
+    "lint:fix": "turbo lint:fix",
+    "type-check": "turbo type-check",
+    "validate:ethical": "node scripts/validate-ethical.js",
+    "generate:mockups": "node scripts/generate-mockups.js",
+    "analytics:spiritual": "node scripts/spiritual-analytics.js",
+    "optimize:ventures": "node scripts/optimize-ventures.js",
+    "clean": "turbo clean && rm -rf node_modules",
+    "clean:install": "npm run clean && npm install",
+    "dev:web": "cd web && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:studio": "cd studio && npm run dev",
+    "build:web": "cd web && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build:studio": "cd studio && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@typescript-eslint/eslint-plugin": "^6.7.0",
+    "@typescript-eslint/parser": "^6.7.0",
+    "eslint": "^8.50.0",
+    "eslint-config-next": "^14.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-ethical": "^1.0.0",
+    "eslint-plugin-spiritual": "^1.0.0",
+    "prettier": "^3.0.0",
+    "turbo": "^1.10.0",
+    "typescript": "^5.2.0"
+  },
+  "dependencies": {
+    "lerna": "^7.4.0",
+    "dotenv": "^16.3.0",
+    "cross-env": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "packageManager": "npm@9.6.0",
+  "keywords": [
+    "spiritual-technology",
+    "ethical-ai",
+    "dimensional-ux",
+    "venture-ecosystem",
+    "branding-studio",
+    "legacy-building",
+    "enterprise-platform"
+  ],
+  "author": {
+    "name": "Chereka Platform",
+    "email": "dev@chereka.com",
+    "url": "https://chereka.com"
+  },
+  "license": "Sacred Ethical License 1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chereka/platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chereka/platform/issues"
+  },
+  "homepage": "https://chereka.com",
+  "funding": {
+    "type": "patreon",
+    "url": "https://patreon.com/chereka"
+  },
+  "contributors": [
+    {
+      "name": "Chereka Spiritual Team",
+      "email": "spiritual@chereka.com"
+    },
+    {
+      "name": "Chereka Technology Team",
+      "email": "technology@chereka.com"
+    }
+  ],
+  "ethical": {
+    "version": "1.0.0",
+    "principles": [
+      "truth",
+      "discipline",
+      "faith"
+    ],
+    "compliance": {
+      "gdpr": true,
+      "cultural-sensitivity": true,
+      "spiritual-integrity": true
+    }
+  },
+  "spiritual": {
+    "framework": "Three Pillars Architecture",
+    "validation": "Sacred Ethical System",
+    "analytics": "Soulful Engagement Metrics"
+  },
+  "turbo": {
+    "pipeline": {
+      "dev": {
+        "dependsOn": ["^build"],
+        "cache": false,
+        "persistent": true
+      },
+      "build": {
+        "dependsOn": ["^build"],
+        "outputs": [".next/**", "dist/**", "build/**"]
+      },
+      "test": {
+        "dependsOn": ["build"],
+        "outputs": []
+      },
+      "lint": {
+        "dependsOn": ["^build"],
+        "outputs": []
+      },
+      "type-check": {
+        "dependsOn": ["^build"],
+        "outputs": []
+      },
+      "validate:ethical": {
+        "dependsOn": ["^build"],
+        "outputs": ["ethical-validation-report.json"]
+      },
+      "generate:mockups": {
+        "dependsOn": ["^build"],
+        "outputs": ["mockup-exports/**"]
+      },
+      "analytics:spiritual": {
+        "dependsOn": ["^build"],
+        "outputs": ["spiritual-analytics-report.json"]
+      },
+      "optimize:ventures": {
+        "dependsOn": ["^build"],
+        "outputs": ["venture-optimization-report.json"]
+      },
+      "deploy:ethical": {
+        "dependsOn": ["build", "validate:ethical", "test:spiritual"],
+        "outputs": []
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+﻿{
+  "name": "chereka-web",
+  "version": "1.0.0",
+  "description": "Chereka Platform - Enterprise Web Application with Dimensional UX & Spiritual Technology",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbo",
+    "build": "next build",
+    "build:ethical": "next build && node scripts/ethical-build-validator.js",
+    "start": "next start",
+    "start:spiritual": "cross-env SPIRITUAL_MODE=true next start",
+    "lint": "next lint --fix",
+    "lint:ethical": "eslint . --ext .js,.jsx,.ts,.tsx --config .eslintrc.ethical.js",
+    "type-check": "tsc --noEmit",
+    "type-check:strict": "tsc --noEmit --strict",
+    "test": "jest --passWithNoTests",
+    "test:spiritual": "jest tests/spiritual/ --passWithNoTests",
+    "test:ethical": "jest tests/ethical/ --passWithNoTests",
+    "test:dimensional": "jest tests/dimensional/ --passWithNoTests",
+    "test:coverage": "jest --coverage",
+    "analyze": "cross-env ANALYZE=true next build",
+    "analyze:bundle": "npm run analyze -- --analyze",
+    "generate:sitemap": "node scripts/generate-sitemap.js",
+    "generate:ethical-manifest": "node scripts/generate-ethical-manifest.js",
+    "validate:spiritual": "node scripts/validate-spiritual-content.js",
+    "optimize:images": "node scripts/optimize-images.js",
+    "security:scan": "node scripts/security-scan.js",
+    "export": "next export",
+    "serve:export": "npx serve out"
+  },
+  "dependencies": {
+    "next": "14.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-query": "^3.39.3",
+    "@reduxjs/toolkit": "^1.9.5",
+    "react-redux": "^8.1.3",
+    "redux-persist": "^6.0.0",
+    
+    // Dimensional Scroll & Animation
+    "gsap": "^3.12.2",
+    "framer-motion": "^10.16.0",
+    "three": "^0.158.0",
+    "@react-three/fiber": "^8.14.0",
+    "@react-three/drei": "^9.85.0",
+    "lenis": "^1.0.6",
+    
+    // Spiritual & Ethical Core
+    "spiritual-validation": "^1.0.0",
+    "ethical-ai-core": "^1.0.0",
+    "cultural-context": "^1.0.0",
+    "legacy-metrics": "^1.0.0",
+    
+    // UI & Styling
+    "tailwindcss": "^3.3.0",
+    "@tailwindcss/forms": "^0.5.6",
+    "@tailwindcss/typography": "^0.5.10",
+    "clsx": "^2.0.0",
+    "lucide-react": "^0.288.0",
+    
+    // Form & Validation
+    "react-hook-form": "^7.47.0",
+    "zod": "^3.22.4",
+    "@hookform/resolvers": "^3.3.2",
+    
+    // API & Data
+    "axios": "^1.5.0",
+    "swr": "^2.2.4",
+    "socket.io-client": "^4.7.4",
+    
+    // Payment Integration
+    "telebirr-js": "^1.0.0",
+    "chapa-js": "^1.0.0",
+    "cbe-birr-sdk": "^1.0.0",
+    "@stripe/stripe-js": "^2.1.0",
+    
+    // Analytics
+    "fathom-client": "^3.4.0",
+    "posthog-js": "^1.77.2",
+    
+    // Security
+    "jose": "^5.0.0",
+    "bcryptjs": "^2.4.3",
+    "crypto-js": "^4.1.1",
+    
+    // Utilities
+    "date-fns": "^2.30.0",
+    "lodash": "^4.17.21",
+    "uuid": "^9.0.1",
+    "qs": "^6.11.2",
+    
+    // Image & Media
+    "next-image": "^1.1.0",
+    "lqip-modern": "^1.1.0",
+    "sharp": "^0.32.6",
+    
+    // Performance
+    "web-vitals": "^3.5.0",
+    "@next/bundle-analyzer": "^14.0.0",
+    
+    // Internationalization
+    "next-intl": "^3.6.0",
+    "react-i18next": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/node": "^20.8.0",
+    "@types/three": "^0.158.0",
+    "@types/lodash": "^4.14.202",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/uuid": "^9.0.7",
+    "@types/jest": "^29.5.8",
+    "typescript": "^5.2.0",
+    "jest": "^29.7.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/jest-dom": "^6.1.5",
+    "@testing-library/user-event": "^14.5.1",
+    "jest-environment-jsdom": "^29.7.0",
+    "eslint": "^8.52.0",
+    "eslint-config-next": "^14.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-ethical": "^1.0.0",
+    "eslint-plugin-spiritual": "^1.0.0",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "prettier": "^3.0.3",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "autoprefixer": "^10.4.16",
+    "cross-env": "^7.0.3"
+  },
+  "browserslist": {
+    "production": [
+      ">0.3%",
+      "not dead",
+      "not op_mini all",
+      "not ie > 0",
+      "not samsung > 0",
+      "not and_uc > 0"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "spiritual": {
+    "framework": "Three Pillars Architecture",
+    "features": {
+      "dimensionalScroll": true,
+      "ethicalAI": true,
+      "spiritualAnalytics": true,
+      "legacyBuilding": true,
+      "culturalContext": true
+    },
+    "validation": {
+      "content": true,
+      "ethical": true,
+      "cultural": true,
+      "spiritual": true
+    }
+  },
+  "ethical": {
+    "compliance": {
+      "gdpr": true,
+      "accessibility": "WCAG 2.1 AA",
+      "culturalSensitivity": true,
+      "spiritualIntegrity": true
+    },
+    "ai": {
+      "biasDetection": true,
+      "fairnessValidation": true,
+      "transparency": true
+    }
+  },
+  "dimensional": {
+    "scroll": {
+      "enabled": true,
+      "type": "4D",
+      "performance": "optimized"
+    },
+    "animations": {
+      "gsap": true,
+      "framerMotion": true,
+      "threeJS": true
+    }
+  },
+  "next": {
+    "runtime": "nodejs",
+    "output": "standalone"
+  },
+  "packageManager": "npm@9.6.0"
+}

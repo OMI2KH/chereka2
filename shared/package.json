@@ -1,0 +1,166 @@
+{
+  "name": "@chereka/shared",
+  "version": "2.0.0",
+  "description": "Chereka Platform Shared Utilities - Enterprise-Grade Spiritual Technology Core",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/esm/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./config": {
+      "import": "./dist/esm/config/index.js",
+      "require": "./dist/config/index.js",
+      "types": "./dist/config/index.d.ts"
+    },
+    "./types": {
+      "import": "./dist/esm/types/index.js",
+      "require": "./dist/types/index.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./utils": {
+      "import": "./dist/esm/utils/index.js",
+      "require": "./dist/utils/index.js",
+      "types": "./dist/utils/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "turbo run build:shared --filter=@chereka/shared",
+    "build:shared": "npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "tsc --project tsconfig.cjs.json",
+    "build:esm": "tsc --project tsconfig.esm.json",
+    "build:types": "tsc --project tsconfig.types.json",
+    "dev": "tsc --watch --project tsconfig.esm.json",
+    "test": "jest --config jest.config.js",
+    "test:spiritual": "jest --config jest.spiritual.config.js --testNamePattern=\"spiritual|sacred|ethical\"",
+    "test:coverage": "jest --coverage --collectCoverageFrom='src/**/*.{js,ts}'",
+    "lint": "eslint src/**/*.{js,ts} --fix",
+    "lint:ethical": "node scripts/ethical-lint.js",
+    "validate:sacred": "node scripts/validate-sacred.js",
+    "clean": "rimraf dist coverage",
+    "prepublishOnly": "npm run validate:sacred && npm run test:spiritual"
+  },
+  "keywords": [
+    "chereka",
+    "spiritual-technology",
+    "ethical-ai",
+    "dimensional-ux",
+    "venture-ecosystem",
+    "sacred-architecture",
+    "legacy-building",
+    "cultural-context",
+    "enterprise"
+  ],
+  "author": {
+    "name": "Chereka Spiritual Technology",
+    "email": "ethics@chereka.com",
+    "url": "https://chereka.com"
+  },
+  "license": "Sacred-Commons-1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chereka-platform/shared-core.git",
+    "directory": "packages/shared"
+  },
+  "bugs": {
+    "url": "https://github.com/chereka-platform/shared-core/issues",
+    "email": "security@chereka.com"
+  },
+  "homepage": "https://chereka.com/docs/shared-core",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://registry.chereka.com",
+    "tag": "enterprise"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "date-fns": "^2.30.0",
+    "zod": "^3.22.4",
+    "uuid": "^9.0.1",
+    "crypto-js": "^4.2.0",
+    "js-cookie": "^3.0.5",
+    "qs": "^6.11.2",
+    "color-convert": "^2.0.1",
+    "chroma-js": "^2.4.2",
+    "geometric": "^2.5.0",
+    "sacred-geometry": "^1.2.0",
+    "cultural-context-validator": "^2.1.0",
+    "spiritual-ai-core": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.14.202",
+    "@types/uuid": "^9.0.7",
+    "@types/js-cookie": "^3.0.6",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0",
+    "jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "eslint": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "rimraf": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "next": "^14.0.0"
+  },
+  "optionalDependencies": {
+    "three.js": "^0.158.0",
+    "gsap": "^3.12.0",
+    "framer-motion": "^10.0.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "SPIRITUAL_COMPLIANCE.md",
+    "ETHICAL_VALIDATION.md"
+  ],
+  "sideEffects": false,
+  "turbo": {
+    "dependsOn": ["^build"],
+    "outputs": ["dist/**"]
+  },
+  "config": {
+    "spiritualCompliance": {
+      "level": "ENTERPRISE",
+      "framework": "SACRED_TECHNOLOGY",
+      "validation": "REQUIRED"
+    },
+    "culturalContext": {
+      "africanCentered": true,
+      "globalSensitivity": true,
+      "multiFaithRespect": true
+    },
+    "security": {
+      "encryption": "END_TO_END",
+      "audit": "CONTINUOUS",
+      "compliance": ["GDPR", "ETHIOPIAN_DATA_LAW", "SACRED_DATA_PROTECTION"]
+    }
+  },
+  "spiritual": {
+    "threePillars": {
+      "faith": "RESPECT_ALL_BELIEFS",
+      "discipline": "ETHICAL_ENFORCEMENT", 
+      "truth": "TRANSPARENT_OPERATIONS"
+    },
+    "legacyBuilding": {
+      "generationalThinking": true,
+      "culturalPreservation": true,
+      "sustainableTechnology": true
+    }
+  },
+  "volta": {
+    "node": "18.17.0",
+    "npm": "9.6.7"
+  }
+}

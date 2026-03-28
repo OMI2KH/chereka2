@@ -1,0 +1,521 @@
+﻿/**
+ * CHEREKA PLATFORM - SACRED ICONS SYSTEM
+ * Enterprise-Grade Spiritual Iconography
+ * Version: 1.0.0
+ * 
+ * FEATURES IMPLEMENTED:
+ * - Spiritual Symbolism Engine
+ * - Cultural Context Integration  
+ * - 4D Scroll Compatibility
+ * - Ethical Design Principles
+ * - Dimensional Animation System
+ */
+
+:root {
+  /* Sacred Color System - Aligned with Color Harmony Engine */
+  --sacred-gold: #D4AF37;
+  --sacred-silver: #C0C0C0;
+  --sacred-bronze: #CD7F32;
+  --sacred-white: #FFFFFF;
+  --sacred-black: #000000;
+  --sacred-earth: #8B4513;
+  --sacred-sky: #87CEEB;
+  --sacred-fire: #FF4500;
+  --sacred-water: #1E90FF;
+  --sacred-spirit: #8A2BE2;
+
+  /* Spiritual Dimensions */
+  --sacred-glow: 0 0 20px rgba(212, 175, 55, 0.3);
+  --sacred-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --sacred-border: 1px solid rgba(212, 175, 55, 0.2);
+  
+  /* Animation Timings - Spiritual Rhythm */
+  --sacred-timing-fast: 0.3s;
+  --sacred-timing-medium: 0.6s;
+  --sacred-timing-slow: 1.2s;
+  --sacred-timing-ritual: 2.4s;
+
+  /* Cultural Context Variables */
+  --cultural-scale: 1;
+  --cultural-opacity: 1;
+  --cultural-rotation: 0deg;
+}
+
+/* SACRED ICONS BASE SYSTEM */
+.sacred-icon {
+  display: inline-block;
+  position: relative;
+  font-style: normal;
+  font-weight: normal;
+  speak: never;
+  text-decoration: none;
+  text-align: center;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: all var(--sacred-timing-medium) ease-in-out;
+  
+  /* Spiritual Protection */
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* DIMENSIONAL ICON SYSTEM - 4D Scroll Integration */
+.sacred-icon--dimensional {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform var(--sacred-timing-medium) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.sacred-icon--4d {
+  animation: sacred-float 6s ease-in-out infinite;
+  transform: translateZ(0);
+}
+
+@keyframes sacred-float {
+  0%, 100% { transform: translateY(0px) translateZ(0) rotateX(0deg); }
+  50% { transform: translateY(-10px) translateZ(20px) rotateX(5deg); }
+}
+
+/* THREE PILLARS ICONOGRAPHY */
+/* Faith Icons */
+.sacred-icon--faith {
+  color: var(--sacred-gold);
+  filter: drop-shadow(var(--sacred-glow));
+}
+
+.sacred-icon--faith::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid var(--sacred-gold);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--sacred-timing-medium) ease;
+}
+
+.sacred-icon--faith:hover::before {
+  opacity: 0.3;
+  animation: faith-pulse 2s infinite;
+}
+
+@keyframes faith-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+}
+
+/* Truth Icons */
+.sacred-icon--truth {
+  color: var(--sacred-silver);
+  text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+}
+
+.sacred-icon--truth::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, var(--sacred-silver) 0%, transparent 70%);
+  transition: all var(--sacred-timing-slow) ease;
+  transform: translate(-50%, -50%);
+}
+
+.sacred-icon--truth:hover::after {
+  width: 200%;
+  height: 200%;
+  opacity: 0.1;
+}
+
+/* Discipline Icons */
+.sacred-icon--discipline {
+  color: var(--sacred-bronze);
+  border: var(--sacred-border);
+  background: linear-gradient(135deg, transparent 0%, rgba(205, 127, 50, 0.1) 100%);
+}
+
+.sacred-icon--discipline:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(205, 127, 50, 0.3);
+}
+
+/* ELEMENTAL ICON SYSTEM */
+.sacred-icon--earth {
+  color: var(--sacred-earth);
+  transform: rotate(0deg);
+  transition: transform var(--sacred-timing-slow) ease;
+}
+
+.sacred-icon--earth:hover {
+  transform: rotate(360deg) scale(1.1);
+}
+
+.sacred-icon--water {
+  color: var(--sacred-water);
+  animation: water-flow 4s ease-in-out infinite;
+}
+
+@keyframes water-flow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.05); }
+}
+
+.sacred-icon--fire {
+  color: var(--sacred-fire);
+  animation: fire-flicker 2s ease-in-out infinite;
+}
+
+@keyframes fire-flicker {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  25% { opacity: 0.8; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+  75% { opacity: 0.9; transform: scale(0.98); }
+}
+
+.sacred-icon--air {
+  color: var(--sacred-sky);
+  animation: air-float 5s ease-in-out infinite;
+}
+
+@keyframes air-float {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-2px) rotate(-2deg); }
+  75% { transform: translateX(2px) rotate(2deg); }
+}
+
+.sacred-icon--spirit {
+  color: var(--sacred-spirit);
+  animation: spirit-glow 3s ease-in-out infinite;
+}
+
+@keyframes spirit-glow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 5px var(--sacred-spirit));
+    opacity: 0.8;
+  }
+  50% { 
+    filter: drop-shadow(0 0 20px var(--sacred-spirit));
+    opacity: 1;
+  }
+}
+
+/* CULTURAL CONTEXT ADAPTATION */
+.sacred-icon--cultural {
+  transform: scale(var(--cultural-scale)) rotate(var(--cultural-rotation));
+  opacity: var(--cultural-opacity);
+}
+
+/* Ethiopian Cultural Context */
+[data-culture="ethiopian"] .sacred-icon--cultural {
+  --cultural-scale: 1.1;
+  --cultural-rotation: 0deg;
+  filter: sepia(0.3) brightness(1.1);
+}
+
+/* Global Cultural Context */
+[data-culture="global"] .sacred-icon--cultural {
+  --cultural-scale: 1;
+  --cultural-rotation: 0deg;
+  filter: none;
+}
+
+/* Eastern Cultural Context */
+[data-culture="eastern"] .sacred-icon--cultural {
+  --cultural-scale: 0.95;
+  --cultural-rotation: -5deg;
+  filter: hue-rotate(45deg) contrast(1.1);
+}
+
+/* LEGACY BUILDING ICONS */
+.sacred-icon--legacy {
+  position: relative;
+  background: linear-gradient(45deg, var(--sacred-gold), var(--sacred-silver));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sacred-icon--legacy::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, var(--sacred-gold), var(--sacred-silver), var(--sacred-bronze));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--sacred-timing-medium) ease;
+}
+
+.sacred-icon--legacy:hover::before {
+  opacity: 0.1;
+}
+
+/* VENTURE ECOSYSTEM ICONS */
+.sacred-icon--venture {
+  border-radius: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sacred-icon--venture:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* PORTFOLIO SHOWCASE ICONS */
+.sacred-icon--portfolio {
+  transition: all var(--sacred-timing-fast) cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.sacred-icon--portfolio:hover {
+  transform: scale(1.2) rotate(5deg);
+  filter: brightness(1.3);
+}
+
+/* AI BRANDING STUDIO ICONS */
+.sacred-icon--ai {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ai-gradient 4s ease infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes ai-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ETHICAL VALIDATION STATES */
+.sacred-icon--valid {
+  color: #10B981;
+  animation: valid-pulse 2s infinite;
+}
+
+.sacred-icon--invalid {
+  color: #EF4444;
+  animation: invalid-shake 0.5s ease-in-out;
+}
+
+.sacred-icon--pending {
+  color: #F59E0B;
+  animation: pending-rotate 2s linear infinite;
+}
+
+@keyframes valid-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes invalid-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes pending-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* DIMENSIONAL SCROLL INTEGRATION */
+[data-scroll-dimension="4d"] .sacred-icon {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-scroll-dimension="4d"] .sacred-icon:hover {
+  transform: translateZ(50px) rotateY(15deg);
+}
+
+/* SPIRITUAL ANALYTICS ICONS */
+.sacred-icon--analytics {
+  position: relative;
+  overflow: hidden;
+}
+
+.sacred-icon--analytics::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left var(--sacred-timing-slow) ease;
+}
+
+.sacred-icon--analytics:hover::after {
+  left: 100%;
+}
+
+/* ACCESSIBILITY MODE - 1D Experience */
+.sacred-icon--accessible {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+/* High Contrast Theme Support */
+@media (prefers-contrast: high) {
+  .sacred-icon {
+    filter: none !important;
+    text-shadow: 0 0 1px currentColor !important;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .sacred-icon {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .sacred-icon--dimensional {
+    transform-style: flat;
+    perspective: none;
+  }
+}
+
+/* PERFORMANCE OPTIMIZATIONS */
+.sacred-icon--optimized {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* PRINT STYLES */
+@media print {
+  .sacred-icon {
+    color: black !important;
+    background: none !important;
+    animation: none !important;
+    filter: none !important;
+  }
+}
+
+/* ENTERPRISE RESPONSIVE BREAKPOINTS */
+/* Mobile First - 1D Accessibility */
+.sacred-icon--mobile {
+  font-size: 1.5rem;
+  padding: 0.5rem;
+}
+
+/* Tablet - 2D Enhanced */
+@media (min-width: 768px) {
+  .sacred-icon--tablet {
+    font-size: 1.75rem;
+    padding: 0.75rem;
+  }
+}
+
+/* Desktop - 3D Spatial */
+@media (min-width: 1024px) {
+  .sacred-icon--desktop {
+    font-size: 2rem;
+    padding: 1rem;
+  }
+}
+
+/* Large Screens - 4D Temporal */
+@media (min-width: 1440px) {
+  .sacred-icon--large {
+    font-size: 2.5rem;
+    padding: 1.25rem;
+  }
+}
+
+/* SPIRITUAL SIZE SYSTEM */
+.sacred-icon--xs { font-size: 1rem; width: 1rem; height: 1rem; }
+.sacred-icon--sm { font-size: 1.25rem; width: 1.25rem; height: 1.25rem; }
+.sacred-icon--md { font-size: 1.5rem; width: 1.5rem; height: 1.5rem; }
+.sacred-icon--lg { font-size: 2rem; width: 2rem; height: 2rem; }
+.sacred-icon--xl { font-size: 3rem; width: 3rem; height: 3rem; }
+
+/* LEGACY BUILDING SIZES */
+.sacred-icon--legacy-sm { font-size: 1rem; }
+.sacred-icon--legacy-md { font-size: 1.5rem; }
+.sacred-icon--legacy-lg { font-size: 2.5rem; }
+.sacred-icon--legacy-xl { font-size: 4rem; }
+
+/* CULTURAL SCALING */
+[data-culture-scale="reverent"] .sacred-icon {
+  transform: scale(1.2);
+}
+
+[data-culture-scale="modest"] .sacred-icon {
+  transform: scale(0.9);
+}
+
+/* SPIRITUAL LOADING STATES */
+.sacred-icon--loading {
+  opacity: 0.6;
+  pointer-events: none;
+  animation: spiritual-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes spiritual-loading {
+  0%, 100% { opacity: 0.4; transform: scale(0.95); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* ERROR BOUNDARY STATES */
+.sacred-icon--error {
+  color: #EF4444 !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+
+/* SUCCESS STATES */
+.sacred-icon--success {
+  color: #10B981 !important;
+  background: rgba(16, 185, 129, 0.1) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  animation: success-glow 2s ease-in-out infinite;
+}
+
+@keyframes success-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.6); }
+}
+
+/* ENTERPRISE DEPLOYMENT READY */
+/* CSS Custom Properties Fallback */
+@supports not (color: var(--sacred-gold)) {
+  .sacred-icon--faith {
+    color: #D4AF37;
+  }
+}
+
+/* Dark Mode Spiritual Adaptation */
+@media (prefers-color-scheme: dark) {
+  .sacred-icon {
+    filter: brightness(0.9) contrast(1.1);
+  }
+  
+  .sacred-icon--dimensional:hover {
+    filter: brightness(1.2) drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
+  }
+}
+
+/* Spiritual Performance Monitoring */
+.sacred-icon--monitored {
+  contain: layout style paint;
+}

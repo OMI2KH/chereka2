@@ -1,0 +1,269 @@
+/* web/styles/components/ethical-dialog.css */
+
+.ethical-dialog__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ethical-dialog__portal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ethical-dialog {
+  position: relative;
+  max-width: var(--max-width, 500px);
+  width: 90vw;
+  background: var(--theme-background, #ffffff);
+  border-radius: 20px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.2),
+    0 0 0 1px var(--theme-border, rgba(0, 0, 0, 0.1)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  pointer-events: all;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* Dimensional Depth Layers */
+.ethical-dialog__depth-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transform: translateZ(calc(var(--depth-index) * -5px));
+  opacity: calc(0.1 - (var(--depth-index) * 0.03));
+  background: inherit;
+  border: 1px solid var(--theme-border);
+}
+
+/* Header Styles */
+.ethical-dialog__header {
+  display: flex;
+  align-items: center;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--theme-border, #e1e5e9);
+  background: linear-gradient(135deg, var(--theme-background), color-mix(in srgb, var(--theme-background) 90%, transparent));
+}
+
+.ethical-dialog__icon {
+  font-size: 24px;
+  margin-right: 12px;
+  filter: grayscale(0.3);
+}
+
+.ethical-dialog__title {
+  flex: 1;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--theme-primary, #1a1a1a);
+  line-height: 1.4;
+}
+
+.ethical-dialog__close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--theme-secondary, #666);
+  transition: all 0.2s ease;
+}
+
+.ethical-dialog__close:hover {
+  background: color-mix(in srgb, var(--theme-secondary) 10%, transparent);
+  color: var(--theme-primary);
+}
+
+/* Content Styles */
+.ethical-dialog__content {
+  padding: 20px 24px;
+}
+
+.ethical-dialog__message {
+  margin: 0 0 16px;
+  color: var(--theme-secondary, #666);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.ethical-dialog__children {
+  margin-top: 16px;
+}
+
+/* Actions Styles */
+.ethical-dialog__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 16px 24px 24px;
+  background: color-mix(in srgb, var(--theme-background) 98%, transparent);
+}
+
+.ethical-dialog__action {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.ethical-dialog__action--primary {
+  background: var(--theme-primary, #0066cc);
+  color: white;
+}
+
+.ethical-dialog__action--secondary {
+  background: color-mix(in srgb, var(--theme-secondary) 10%, transparent);
+  color: var(--theme-secondary, #666);
+  border: 1px solid color-mix(in srgb, var(--theme-secondary) 20%, transparent);
+}
+
+.ethical-dialog__action--light {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.ethical-dialog__action--heavy {
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Spiritual Guidance */
+.ethical-dialog__guidance {
+  padding: 12px 24px;
+  border-top: 1px solid color-mix(in srgb, var(--theme-border) 50%, transparent);
+  background: color-mix(in srgb, var(--theme-background) 95%, transparent);
+}
+
+.ethical-dialog__guidance small {
+  color: color-mix(in srgb, var(--theme-secondary) 70%, transparent);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* Type Variants */
+.ethical-dialog--ethical {
+  --theme-primary: #2d5aa0;
+  --theme-secondary: #4a6fa5;
+  --theme-background: #ffffff;
+  --theme-border: #e1e5e9;
+}
+
+.ethical-dialog--warning {
+  --theme-primary: #b38b00;
+  --theme-secondary: #c9a600;
+  --theme-background: #fff9e6;
+  --theme-border: #ffecb3;
+}
+
+.ethical-dialog--critical {
+  --theme-primary: #c53030;
+  --theme-secondary: #e53e3e;
+  --theme-background: #fed7d7;
+  --theme-border: #feb2b2;
+}
+
+.ethical-dialog--success {
+  --theme-primary: #2b6e30;
+  --theme-secondary: #38a169;
+  --theme-background: #f0fff4;
+  --theme-border: #9ae6b4;
+}
+
+/* Severity Indicators */
+.ethical-dialog--critical .ethical-dialog__icon {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ethical-dialog,
+  .ethical-dialog__action,
+  .ethical-dialog__close {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .ethical-dialog {
+    width: 95vw;
+    margin: 20px;
+  }
+  
+  .ethical-dialog__actions {
+    flex-direction: column-reverse;
+  }
+  
+  .ethical-dialog__action {
+    width: 100%;
+  }
+}
+
+/* High Contrast Support */
+@media (prefers-contrast: high) {
+  .ethical-dialog {
+    border: 2px solid var(--theme-primary);
+  }
+  
+  .ethical-dialog__action {
+    border: 1px solid;
+  }
+}
+
+/* Spiritual Animation Enhancements */
+.ethical-dialog--animated {
+  transform-style: preserve-3d;
+}
+
+.ethical-dialog--animated .ethical-dialog__action::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.ethical-dialog--animated .ethical-dialog__action:hover::before {
+  left: 100%;
+}

@@ -1,0 +1,451 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalEnv": [
+    "NODE_ENV",
+    "SPIRITUAL_AI_API_KEY",
+    "ETHICAL_VALIDATION_ENDPOINT",
+    "SACRED_GEOMETRY_ENGINE",
+    "DIMENSIONAL_SCROLL_CONFIG",
+    "LEGACY_BUILDING_MODE",
+    "CULTURAL_CONTEXT_API",
+    "VENTURE_ECOSYSTEM_DB",
+    "BRAND_STUDIO_AI_MODEL",
+    "MOCKUP_GENERATION_ENGINE",
+    "PAYMENT_GATEWAY_CONFIG",
+    "SECURITY_AUDIT_LEVEL",
+    "CLOUD_DEPLOYMENT_TARGET",
+    "ANALYTICS_SPIRITUAL_API",
+    "COLOR_HARMONY_ENGINE",
+    "LOGO_VALIDATION_SYSTEM",
+    "PORTFOLIO_SHOWCASE_DB",
+    "MOBILE_EXPERIENCE_FLAGS",
+    "INTEGRATION_ECOSYSTEM_APIS",
+    "THREEJS_MODELS_CONFIG",
+    "TEXTURE_OPTIMIZATION_LEVEL",
+    "MODEL_COMPRESSION_QUALITY",
+    "CULTURAL_COMPLIANCE_SCAN",
+    "PERFORMANCE_BUDGET_MOBILE",
+    "PERFORMANCE_BUDGET_DESKTOP"
+  ],
+  "pipeline": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**", "build/**"],
+      "env": ["NODE_ENV"],
+      "cache": true
+    },
+    "build:spiritual": {
+      "dependsOn": ["^build", "validate:ethical", "test:sacred", "scan:cultural", "optimize:assets"],
+      "outputs": [".next/**", "dist/**", "packages/studio/output/**", "app/assets/three-js/models/optimization/**"],
+      "env": ["SPIRITUAL_AI_API_KEY", "ETHICAL_VALIDATION_ENDPOINT", "SACRED_GEOMETRY_ENGINE", "CULTURAL_COMPLIANCE_SCAN"],
+      "cache": true
+    },
+    "build:enterprise": {
+      "dependsOn": ["build:spiritual", "audit:security", "validate:spiritual", "optimize:performance", "compress:models", "optimize:textures"],
+      "outputs": ["build/**", "dist/**", "deploy/**", "analytics/**", "app/assets/three-js/models/compressed/**", "app/assets/textures/compressed/**"],
+      "env": ["SECURITY_AUDIT_LEVEL", "CLOUD_DEPLOYMENT_TARGET", "VENTURE_ECOSYSTEM_DB", "PERFORMANCE_BUDGET_MOBILE", "PERFORMANCE_BUDGET_DESKTOP"],
+      "cache": true
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "env": ["NODE_ENV", "DIMENSIONAL_SCROLL_CONFIG"],
+      "outputs": []
+    },
+    "dev:dimensional": {
+      "dependsOn": ["^dev"],
+      "cache": false,
+      "persistent": true,
+      "env": ["DIMENSIONAL_SCROLL_CONFIG", "SACRED_GEOMETRY_ENGINE", "ANALYTICS_SPIRITUAL_API", "THREEJS_MODELS_CONFIG"],
+      "outputs": []
+    },
+    "dev:studio": {
+      "dependsOn": ["^dev"],
+      "cache": false,
+      "persistent": true,
+      "env": ["BRAND_STUDIO_AI_MODEL", "COLOR_HARMONY_ENGINE", "LOGO_VALIDATION_SYSTEM", "MOCKUP_GENERATION_ENGINE"],
+      "outputs": []
+    },
+    "dev:threejs": {
+      "dependsOn": ["^dev"],
+      "cache": false,
+      "persistent": true,
+      "env": ["THREEJS_MODELS_CONFIG", "TEXTURE_OPTIMIZATION_LEVEL", "MODEL_COMPRESSION_QUALITY"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/**", "test-results/**"],
+      "cache": true
+    },
+    "test:sacred": {
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/sacred/**", "test-results/ethical/**"],
+      "env": ["ETHICAL_VALIDATION_ENDPOINT", "CULTURAL_CONTEXT_API"],
+      "cache": true
+    },
+    "test:spiritual": {
+      "dependsOn": ["test:sacred"],
+      "outputs": ["coverage/spiritual/**", "test-results/legacy/**"],
+      "env": ["SPIRITUAL_AI_API_KEY", "LEGACY_BUILDING_MODE"],
+      "cache": true
+    },
+    "test:venture": {
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/venture/**", "test-results/portfolio/**"],
+      "env": ["VENTURE_ECOSYSTEM_DB", "PORTFOLIO_SHOWCASE_DB"],
+      "cache": true
+    },
+    "test:threejs": {
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/threejs/**", "test-results/models/**"],
+      "env": ["THREEJS_MODELS_CONFIG", "PERFORMANCE_BUDGET_MOBILE"],
+      "cache": true
+    },
+    "lint": {
+      "dependsOn": ["^build"],
+      "outputs": ["eslint-report/**", "prettier-report/**"],
+      "cache": true
+    },
+    "lint:ethical": {
+      "dependsOn": ["^build"],
+      "outputs": ["ethical-lint-report/**"],
+      "env": ["ETHICAL_VALIDATION_ENDPOINT"],
+      "cache": true
+    },
+    "lint:spiritual": {
+      "dependsOn": ["lint:ethical"],
+      "outputs": ["spiritual-lint-report/**"],
+      "env": ["SPIRITUAL_AI_API_KEY"],
+      "cache": true
+    },
+    "lint:models": {
+      "dependsOn": ["^build"],
+      "outputs": ["model-lint-report/**"],
+      "env": ["CULTURAL_COMPLIANCE_SCAN", "THREEJS_MODELS_CONFIG"],
+      "cache": true
+    },
+    "validate:ethical": {
+      "dependsOn": ["^build"],
+      "outputs": ["validation-reports/ethical/**"],
+      "env": ["ETHICAL_VALIDATION_ENDPOINT", "CULTURAL_CONTEXT_API"],
+      "cache": true
+    },
+    "validate:spiritual": {
+      "dependsOn": ["validate:ethical"],
+      "outputs": ["validation-reports/spiritual/**"],
+      "env": ["SPIRITUAL_AI_API_KEY", "SACRED_GEOMETRY_ENGINE"],
+      "cache": true
+    },
+    "validate:branding": {
+      "dependsOn": ["validate:ethical"],
+      "outputs": ["validation-reports/branding/**"],
+      "env": ["LOGO_VALIDATION_SYSTEM", "COLOR_HARMONY_ENGINE"],
+      "cache": true
+    },
+    "validate:models": {
+      "dependsOn": ["validate:ethical"],
+      "outputs": ["validation-reports/models/**"],
+      "env": ["CULTURAL_COMPLIANCE_SCAN", "THREEJS_MODELS_CONFIG"],
+      "cache": true
+    },
+    "validate:textures": {
+      "dependsOn": ["validate:ethical"],
+      "outputs": ["validation-reports/textures/**"],
+      "env": ["CULTURAL_COMPLIANCE_SCAN", "TEXTURE_OPTIMIZATION_LEVEL"],
+      "cache": true
+    },
+    "audit:security": {
+      "dependsOn": ["^build"],
+      "outputs": ["security-audit/**"],
+      "env": ["SECURITY_AUDIT_LEVEL"],
+      "cache": true
+    },
+    "audit:cultural": {
+      "dependsOn": ["^build"],
+      "outputs": ["cultural-audit/**"],
+      "env": ["CULTURAL_CONTEXT_API"],
+      "cache": true
+    },
+    "audit:performance": {
+      "dependsOn": ["^build"],
+      "outputs": ["performance-audit/**"],
+      "env": ["PERFORMANCE_BUDGET_MOBILE", "PERFORMANCE_BUDGET_DESKTOP"],
+      "cache": true
+    },
+    "scan:cultural": {
+      "dependsOn": ["^build"],
+      "outputs": ["cultural-scan/**"],
+      "env": ["CULTURAL_CONTEXT_API"],
+      "cache": true
+    },
+    "scan:models": {
+      "dependsOn": ["^build"],
+      "outputs": ["model-scan/**"],
+      "env": ["CULTURAL_COMPLIANCE_SCAN", "THREEJS_MODELS_CONFIG"],
+      "cache": true
+    },
+    "scan:textures": {
+      "dependsOn": ["^build"],
+      "outputs": ["texture-scan/**"],
+      "env": ["CULTURAL_COMPLIANCE_SCAN", "TEXTURE_OPTIMIZATION_LEVEL"],
+      "cache": true
+    },
+    "generate:branding": {
+      "dependsOn": ["validate:ethical", "validate:branding", "validate:models", "validate:textures"],
+      "outputs": ["packages/studio/output/brand-kits/**", "packages/studio/output/style-guides/**"],
+      "env": ["BRAND_STUDIO_AI_MODEL", "ETHICAL_VALIDATION_ENDPOINT", "COLOR_HARMONY_ENGINE"],
+      "cache": true
+    },
+    "generate:logos": {
+      "dependsOn": ["validate:ethical", "validate:branding", "validate:models"],
+      "outputs": ["packages/studio/output/logo-exports/**"],
+      "env": ["LOGO_VALIDATION_SYSTEM", "BRAND_STUDIO_AI_MODEL"],
+      "cache": true
+    },
+    "generate:mockups": {
+      "dependsOn": ["validate:spiritual", "generate:branding", "validate:models", "validate:textures"],
+      "outputs": ["packages/studio/output/mockup-exports/**"],
+      "env": ["MOCKUP_GENERATION_ENGINE", "SPIRITUAL_AI_API_KEY"],
+      "cache": true
+    },
+    "generate:strategy": {
+      "dependsOn": ["validate:ethical", "validate:spiritual"],
+      "outputs": ["packages/studio/output/strategy-docs/**"],
+      "env": ["BRAND_STUDIO_AI_MODEL", "SPIRITUAL_AI_API_KEY"],
+      "cache": true
+    },
+    "generate:models": {
+      "dependsOn": ["validate:ethical", "validate:models"],
+      "outputs": ["app/assets/three-js/models/sacred/**", "app/assets/three-js/models/dimensional/**"],
+      "env": ["THREEJS_MODELS_CONFIG", "CULTURAL_COMPLIANCE_SCAN"],
+      "cache": true
+    },
+    "generate:textures": {
+      "dependsOn": ["validate:ethical", "validate:textures"],
+      "outputs": ["app/assets/textures/sacred/**", "app/assets/textures/dimensional/**"],
+      "env": ["TEXTURE_OPTIMIZATION_LEVEL", "CULTURAL_COMPLIANCE_SCAN"],
+      "cache": true
+    },
+    "compress:models": {
+      "dependsOn": ["generate:models", "validate:models"],
+      "outputs": ["app/assets/three-js/models/compressed/**", "app/assets/three-js/models/optimization/**"],
+      "env": ["MODEL_COMPRESSION_QUALITY", "PERFORMANCE_BUDGET_MOBILE"],
+      "cache": true
+    },
+    "compress:textures": {
+      "dependsOn": ["generate:textures", "validate:textures"],
+      "outputs": ["app/assets/textures/compressed/**", "app/assets/textures/optimization/**"],
+      "env": ["TEXTURE_OPTIMIZATION_LEVEL", "PERFORMANCE_BUDGET_MOBILE"],
+      "cache": true
+    },
+    "optimize:assets": {
+      "dependsOn": ["compress:models", "compress:textures"],
+      "outputs": ["app/assets/three-js/models/optimization/**", "app/assets/textures/optimization/**"],
+      "env": ["PERFORMANCE_BUDGET_MOBILE", "PERFORMANCE_BUDGET_DESKTOP"],
+      "cache": true
+    },
+    "optimize:performance": {
+      "dependsOn": ["^build", "optimize:assets"],
+      "outputs": ["performance-reports/**"],
+      "cache": true
+    },
+    "optimize:dimensional": {
+      "dependsOn": ["optimize:performance"],
+      "outputs": ["performance-reports/dimensional/**"],
+      "env": ["DIMENSIONAL_SCROLL_CONFIG"],
+      "cache": true
+    },
+    "optimize:mobile": {
+      "dependsOn": ["optimize:performance"],
+      "outputs": ["performance-reports/mobile/**"],
+      "env": ["MOBILE_EXPERIENCE_FLAGS"],
+      "cache": true
+    },
+    "optimize:threejs": {
+      "dependsOn": ["optimize:performance"],
+      "outputs": ["performance-reports/threejs/**"],
+      "env": ["THREEJS_MODELS_CONFIG", "MODEL_COMPRESSION_QUALITY"],
+      "cache": true
+    },
+    "deploy:staging": {
+      "dependsOn": ["build:spiritual", "test:spiritual", "audit:security", "scan:cultural", "optimize:assets"],
+      "outputs": ["deploy/staging/**"],
+      "env": ["CLOUD_DEPLOYMENT_TARGET"],
+      "cache": false
+    },
+    "deploy:production": {
+      "dependsOn": ["build:enterprise", "audit:cultural", "validate:spiritual", "test:venture", "test:threejs", "optimize:threejs"],
+      "outputs": ["deploy/production/**"],
+      "env": ["CLOUD_DEPLOYMENT_TARGET", "SECURITY_AUDIT_LEVEL"],
+      "cache": false
+    },
+    "deploy:legacy": {
+      "dependsOn": ["build:enterprise", "generate:branding", "generate:strategy", "generate:models"],
+      "outputs": ["deploy/legacy/**"],
+      "env": ["LEGACY_BUILDING_MODE", "CLOUD_DEPLOYMENT_TARGET"],
+      "cache": false
+    },
+    "deploy:mobile": {
+      "dependsOn": ["build:enterprise", "optimize:performance", "optimize:mobile", "compress:models", "compress:textures"],
+      "outputs": ["deploy/mobile/**"],
+      "env": ["MOBILE_EXPERIENCE_FLAGS", "CLOUD_DEPLOYMENT_TARGET"],
+      "cache": false
+    },
+    "deploy:threejs": {
+      "dependsOn": ["build:enterprise", "optimize:threejs", "compress:models"],
+      "outputs": ["deploy/threejs/**"],
+      "env": ["THREEJS_MODELS_CONFIG", "CLOUD_DEPLOYMENT_TARGET"],
+      "cache": false
+    },
+    "analyze:spiritual": {
+      "dependsOn": ["^build"],
+      "outputs": ["analytics/spiritual/**"],
+      "env": ["SPIRITUAL_AI_API_KEY", "ANALYTICS_SPIRITUAL_API"],
+      "cache": true
+    },
+    "analyze:venture": {
+      "dependsOn": ["^build"],
+      "outputs": ["analytics/venture/**"],
+      "env": ["VENTURE_ECOSYSTEM_DB", "PORTFOLIO_SHOWCASE_DB"],
+      "cache": true
+    },
+    "analyze:performance": {
+      "dependsOn": ["^build"],
+      "outputs": ["analytics/performance/**"],
+      "cache": true
+    },
+    "analyze:models": {
+      "dependsOn": ["^build"],
+      "outputs": ["analytics/models/**"],
+      "env": ["THREEJS_MODELS_CONFIG", "MODEL_COMPRESSION_QUALITY"],
+      "cache": true
+    },
+    "analyze:textures": {
+      "dependsOn": ["^build"],
+      "outputs": ["analytics/textures/**"],
+      "env": ["TEXTURE_OPTIMIZATION_LEVEL"],
+      "cache": true
+    },
+    "integrate:third-party": {
+      "dependsOn": ["^build"],
+      "outputs": ["integrations/**"],
+      "env": ["INTEGRATION_ECOSYSTEM_APIS"],
+      "cache": true
+    },
+    "clean": {
+      "cache": false,
+      "outputs": []
+    },
+    "clean:spiritual": {
+      "dependsOn": ["clean"],
+      "cache": false,
+      "outputs": []
+    },
+    "clean:studio": {
+      "dependsOn": ["clean"],
+      "cache": false,
+      "outputs": []
+    },
+    "clean:models": {
+      "dependsOn": ["clean"],
+      "cache": false,
+      "outputs": []
+    },
+    "clean:textures": {
+      "dependsOn": ["clean"],
+      "cache": false,
+      "outputs": []
+    }
+  },
+  "tasks": {
+    "spiritualBuild": {
+      "command": "turbo run build:spiritual",
+      "description": "Build with spiritual validation and ethical compliance"
+    },
+    "enterpriseDeploy": {
+      "command": "turbo run deploy:production",
+      "description": "Full enterprise deployment with all validations"
+    },
+    "dimensionalDev": {
+      "command": "turbo run dev:dimensional",
+      "description": "Development with dimensional scroll features"
+    },
+    "studioDev": {
+      "command": "turbo run dev:studio",
+      "description": "Development with AI branding studio features"
+    },
+    "threejsDev": {
+      "command": "turbo run dev:threejs",
+      "description": "Development with 3D models and textures"
+    },
+    "brandingStudio": {
+      "command": "turbo run generate:branding generate:logos generate:mockups",
+      "description": "Generate complete AI branding suite"
+    },
+    "assetGeneration": {
+      "command": "turbo run generate:models generate:textures",
+      "description": "Generate all 3D models and textures"
+    },
+    "assetOptimization": {
+      "command": "turbo run compress:models compress:textures optimize:assets",
+      "description": "Full asset compression and optimization"
+    },
+    "legacyRelease": {
+      "command": "turbo run deploy:legacy",
+      "description": "Deploy with legacy building features"
+    },
+    "mobileDeploy": {
+      "command": "turbo run deploy:mobile",
+      "description": "Deploy optimized mobile experience"
+    },
+    "threejsDeploy": {
+      "command": "turbo run deploy:threejs",
+      "description": "Deploy 3D model optimized version"
+    },
+    "fullTestSuite": {
+      "command": "turbo run test:sacred test:spiritual test:venture test:threejs",
+      "description": "Run complete spiritual, venture and 3D test suite"
+    },
+    "complianceScan": {
+      "command": "turbo run validate:ethical validate:spiritual validate:models validate:textures audit:cultural",
+      "description": "Complete ethical, cultural and asset compliance scanning"
+    },
+    "performanceOptimization": {
+      "command": "turbo run optimize:performance optimize:dimensional optimize:mobile optimize:threejs",
+      "description": "Full performance optimization across all platforms"
+    },
+    "assetPipeline": {
+      "command": "turbo run generate:models generate:textures compress:models compress:textures optimize:assets",
+      "description": "Complete asset generation and optimization pipeline"
+    },
+    "culturalValidation": {
+      "command": "turbo run scan:cultural scan:models scan:textures validate:models validate:textures",
+      "description": "Comprehensive cultural validation for all assets"
+    }
+  },
+  "remoteCache": {
+    "signature": true,
+    "enabled": true
+  },
+  "experimentalGlobalPassThrough": [
+    "SPIRITUAL_AI_API_KEY",
+    "ETHICAL_VALIDATION_ENDPOINT",
+    "SACRED_GEOMETRY_ENGINE",
+    "DIMENSIONAL_SCROLL_CONFIG",
+    "LEGACY_BUILDING_MODE",
+    "CULTURAL_CONTEXT_API",
+    "VENTURE_ECOSYSTEM_DB",
+    "BRAND_STUDIO_AI_MODEL",
+    "MOCKUP_GENERATION_ENGINE",
+    "PAYMENT_GATEWAY_CONFIG",
+    "SECURITY_AUDIT_LEVEL",
+    "CLOUD_DEPLOYMENT_TARGET",
+    "THREEJS_MODELS_CONFIG",
+    "TEXTURE_OPTIMIZATION_LEVEL",
+    "MODEL_COMPRESSION_QUALITY",
+    "CULTURAL_COMPLIANCE_SCAN",
+    "PERFORMANCE_BUDGET_MOBILE",
+    "PERFORMANCE_BUDGET_DESKTOP"
+  ]
+}
